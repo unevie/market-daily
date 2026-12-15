@@ -1,0 +1,59 @@
+{
+  "as_of": "2026-12-15",
+  "channels": [
+    {
+      "name": "삼프로TV",
+      "handle": "@3protv",
+      "subscribers": "304만",
+      "check": "/videos 페이지"
+    },
+    {
+      "name": "슈카월드",
+      "handle": "@syukaworld",
+      "subscribers": "375만",
+      "check": "/videos 페이지"
+    },
+    {
+      "name": "소수몽키",
+      "handle": "@sosumonkey",
+      "subscribers": "116만",
+      "check": "/videos 페이지"
+    },
+    {
+      "name": "언더스탠딩",
+      "handle": "@understanding.",
+      "subscribers": "142만",
+      "check": "채널명 검색(업로드순)"
+    },
+    {
+      "name": "머니코믹스",
+      "handle": "@moneymoneycomics",
+      "subscribers": "144만",
+      "check": "채널명 검색(업로드순)"
+    },
+    {
+      "name": "박종훈의 지식한방",
+      "handle": "@kpunch",
+      "subscribers": "125만",
+      "check": "채널명 검색(업로드순)"
+    },
+    {
+      "name": "증시각도기TV",
+      "handle": "@koreanstockrider",
+      "subscribers": "51.3만",
+      "check": "채널명 검색(업로드순)"
+    },
+    {
+      "name": "장르만 여의도",
+      "handle": "@JTBCSHOW",
+      "subscribers": "71.5만",
+      "check": "채널명 검색(업로드순)"
+    },
+    {
+      "name": "한경 코리아마켓",
+      "handle": "@hk_koreamarket",
+      "subscribers": "77만",
+      "check": "채널명 검색(업로드순)"
+    }
+  ]
+}
