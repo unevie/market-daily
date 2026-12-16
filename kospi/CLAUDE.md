@@ -1,0 +1,26 @@
+# 코스피 데일리 (개인투자자용 아침 브리핑)
+
+최상위 CLAUDE.md의 공통 규칙을 함께 따른다. 이 폴더의 경로는 저장소 최상위 기준으로 적는다.
+
+## 매 세션 시작 시
+- kospi/docs/content-rules.md, kospi/docs/scoreboard.md를 먼저 읽는다.
+- 오늘 판 작업이면 작업지시서 3장 워크플로 순서를 그대로 따른다
+  (데이터 수집 → 유튜브 9개 채널 → 분해 모형 → HTML 갱신 → 채점 → 검수 → 게시와 기록).
+  단계마다 결과를 kospi/data/daily/YYYY-MM-DD.json에 남긴다.
+
+## 이 판만의 규칙
+- 주체별 속마음은 '가상의 1인칭 독백, 실제 발언 아님' 표시를 유지한다.
+
+## 도구
+- 분해: `python3 kospi/model/decompose.py --date YYYY-MM-DD [--sox-prev 4.24] [--forecast --sox-last -3.07] [--refit]`
+  - 계수는 작업지시서 값(0.12 / 0.93 / 0.39, SOXX = 0.05 + 2.18·S&P). 월 1회 `--refit`으로 확인.
+  - SOXX 당일 값이 없으면 필라델피아 반도체지수 등락률을 `--sox-*`로 넣고 지면에 '추정' 표시.
+- 렌더 검사: `node shared/scripts/check_render.js kospi/site/index.html`
+
+## 산출물
+- kospi/site/index.html 갱신 → 렌더 검사 통과 → kospi/editions/에 스냅숏 → 커밋
+- kospi/site/index.html은 내용 블록만 바꾸고 레이아웃·CSS·스크립트 구조는 유지한다
+  (PTS 하루 경로, CAL 일정, QZ 1분 공부, D 2년 종가 배열).
+- 게시: Claude 아티팩트 slug 2914c5c8-ce8d-45ae-addb-6ec68fd6dc59,
+  shared_live "public", artifact_title "코스피 데일리 마감판", base_version은 직전 게시 버전.
+- 커밋 메시지: "kospi: YYYY-MM-DD 아침판"

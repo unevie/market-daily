@@ -10,9 +10,9 @@
 - SOXX가 없는 날은 --sox로 필라델피아 반도체지수 등락률(%)을 넣고 '추정'으로 표시한다.
 
 사용 예
-  python3 model/decompose.py --date 2026-12-14 --sox-prev 4.24
-  python3 model/decompose.py --date 2026-12-14 --refit
-  python3 model/decompose.py --forecast --sox-last -3.07
+  python3 kospi/model/decompose.py --date 2026-12-14 --sox-prev 4.24
+  python3 kospi/model/decompose.py --date 2026-12-14 --refit
+  python3 kospi/model/decompose.py --forecast --sox-last -3.07
 표준 라이브러리만 쓴다.
 """
 import argparse
@@ -20,8 +20,8 @@ import csv
 import math
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-PRICES = ROOT / "data" / "raw" / "prices.csv"
+REPO = Path(__file__).resolve().parents[2]  # market-daily/
+PRICES = REPO / "shared" / "data" / "raw" / "prices.csv"
 
 # 작업지시서 3장 계수 (2024.12.02~2026.12.11, 493거래일)
 COEF = {"c": 0.12, "b_spx": 0.93, "b_semi": 0.39, "a_sox": 0.05, "beta_sox": 2.18}

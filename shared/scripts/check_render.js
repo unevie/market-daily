@@ -1,11 +1,11 @@
 // 1280px·390px에서 site/index.html을 렌더해 스크립트 오류와 가로 넘침을 확인한다.
 // 사용: npm i -D playwright && npx playwright install chromium
-//       node scripts/check_render.js [html 경로]
+//       node shared/scripts/check_render.js [html 경로]   (기본: kospi/site/index.html)
 // 통과하면 종료 코드 0, 문제가 있으면 1.
 const path = require('path');
 const { chromium } = require('playwright');
 
-const file = path.resolve(process.argv[2] || path.join(__dirname, '..', 'site', 'index.html'));
+const file = path.resolve(process.argv[2] || path.join(__dirname, '..', '..', 'kospi', 'site', 'index.html'));
 const WIDTHS = [1280, 390];
 
 // 브라우저 안에서 실행: 문서 폭이 뷰포트를 넘는지, 넘게 만드는 요소가 무엇인지
