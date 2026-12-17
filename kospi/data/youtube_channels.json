@@ -26,12 +26,6 @@
       "channel_id": "UCIUni4ScRp4mqPXsxy62L5w"
     },
     {
-      "name": "머니코믹스",
-      "handle": "@moneymoneycomics",
-      "subscribers": "144만",
-      "channel_id": "UCJo6G1u0e_-wS-JQn3T-zEw"
-    },
-    {
       "name": "박종훈의 지식한방",
       "handle": "@kpunch",
       "subscribers": "125만",
@@ -47,7 +41,42 @@
       "name": "장르만 여의도",
       "handle": "@JTBCSHOW",
       "subscribers": "71.5만",
-      "channel_id": "UCsqWTNmoaNPvsfeCgaD7BpQ"
+      "channel_id": "UCsqWTNmoaNPvsfeCgaD7BpQ",
+      "topic_filter": {
+        "note": "종합 채널이라 경제·금융 관련 영상만",
+        "title_keywords": [
+          "증시",
+          "주식",
+          "코스피",
+          "코스닥",
+          "금리",
+          "환율",
+          "달러",
+          "경제",
+          "투자",
+          "금융",
+          "부동산",
+          "반도체",
+          "ETF",
+          "연준",
+          "물가",
+          "관세",
+          "은행",
+          "채권",
+          "비트코인",
+          "코인",
+          "실적",
+          "돈",
+          "재테크",
+          "연금",
+          "세금"
+        ],
+        "desc_head_keywords": [
+          "경제썰전",
+          "투자썰전"
+        ],
+        "desc_head_chars": 100
+      }
     },
     {
       "name": "한경 코리아마켓",

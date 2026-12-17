@@ -5,7 +5,7 @@
 ## 매 세션 시작 시
 - kospi/docs/content-rules.md, kospi/docs/scoreboard.md를 먼저 읽는다.
 - 오늘 판 작업이면 작업지시서 3장 워크플로 순서를 그대로 따른다
-  (데이터 수집 → 유튜브 10개 채널 → 분해 모형 → HTML 갱신 → 채점 → 검수 → 게시와 기록).
+  (데이터 수집 → 유튜브 9개 채널 → 분해 모형 → HTML 갱신 → 채점 → 검수 → 게시와 기록).
   단계마다 결과를 kospi/data/daily/YYYY-MM-DD.json에 남긴다.
 
 ## 이 판만의 규칙

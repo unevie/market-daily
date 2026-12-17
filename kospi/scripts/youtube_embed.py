@@ -22,10 +22,12 @@ def main():
     ap.add_argument("--html", default="kospi/site/index.html")
     a = ap.parse_args()
     d = json.loads((REPO / "kospi/data/youtube" / f"{a.date}.json").read_text(encoding="utf-8"))
-    yt = {"since": d.get("since_kst", "")[:10], "at": d["collected_kst"], "ch": {}}
+    yt = {"since": d.get("since_kst", "")[:10], "at": d["collected_kst"], "ch": {}, "note": {}}
     for c in d["channels"]:
         if c.get("error"):
             continue
+        if c.get("filter_note"):
+            yt["note"][c["handle"]] = c["filter_note"]
         yt["ch"][c["handle"]] = [[v["published_kst"][5:].replace("-", "/"), v["title"], v["url"], int(v["is_short"])]
                                  for v in c["videos"]]
     line = "const YT=" + json.dumps(yt, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ";"

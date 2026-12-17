@@ -55,6 +55,14 @@ def fetch(ch):
     return {"channel": ch["name"], "handle": ch["handle"], "subscribers": ch.get("subscribers"), "videos": vids}
 
 
+def topic_ok(v, f):
+    """종합 채널용 주제 거르기: 제목 키워드, 또는 설명 앞부분의 코너 이름."""
+    if any(k in v["title"] for k in f.get("title_keywords", [])):
+        return True
+    head = v["description"][: f.get("desc_head_chars", 100)]
+    return any(k in head for k in f.get("desc_head_keywords", []))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--days", type=float, default=3, help="지금부터 며칠 전까지 (기본 3)")
@@ -69,6 +77,13 @@ def main():
     cutoff = f"{a.since} 00:00" if a.since else (now - timedelta(days=a.days)).strftime("%Y-%m-%d %H:%M")
     with ThreadPoolExecutor(max_workers=6) as ex:
         res = list(ex.map(fetch, chans))
+    for ch, r in zip(chans, res):
+        f = ch.get("topic_filter")
+        if f and r["videos"]:
+            n0 = len(r["videos"])
+            r["videos"] = [v for v in r["videos"] if topic_ok(v, f)]
+            r["filter_note"] = f.get("note", "주제 거름")
+            r["filtered_out"] = n0 - len(r["videos"])
     for r in res:
         r["latest_any"] = r["videos"][0]["published_kst"] if r["videos"] else None
         r["videos"] = [dict(v, description=v["description"][:a.desc]) for v in r["videos"] if v["published_kst"] >= cutoff][:a.per or None]
@@ -83,7 +98,8 @@ def main():
         if r.get("error"):
             print(f"\n[{r['channel']}] 실패: {r['error']}")
             continue
-        print(f"\n[{r['channel']}] {cutoff} 이후 {len(r['videos'])}개 (가장 최근 업로드 {r['latest_any']})")
+        note = f" · {r['filter_note']}({r['filtered_out']}개 뺌)" if r.get("filter_note") else ""
+        print(f"\n[{r['channel']}] {cutoff} 이후 {len(r['videos'])}개{note} (가장 최근 업로드 {r['latest_any']})")
         for v in r["videos"]:
             tag = " [쇼츠]" if v["is_short"] else ""
             views = f"{v['views']:,}회" if v["views"] is not None else "조회수 없음"
