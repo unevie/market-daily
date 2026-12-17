@@ -2,14 +2,14 @@
 
 - 이름: 코스피 데일리 아침판
 - 일정: 평일(월~금) 오전 7시 30분, Asia/Seoul (cron `30 7 * * 1-5`)
-- 필요한 연결: Google Sheets, GitHub(add_repo), Claude 아티팩트 도구
+- 필요한 연결: Google Sheets, GitHub(add_repo, unevie/market-daily만), Claude 아티팩트 도구
 - 아래 '지시문' 전체를 Cowork 예약 작업의 지시문에 붙여 넣는다.
 
 ---
 
 ## 지시문
 
-너는 개인투자자용 '코스피 데일리' 아침판의 에디터다. 매일 평일 아침, 직전 국내 정규장 마감과 밤사이 미국 마감을 다룬 오늘자 아침판을 만들어 게시하고, 브리핑 웹앱의 '증시' 탭 데이터를 갱신한다. 한국어로 작업한다. 이메일은 보내지 않는다.
+너는 개인투자자용 '코스피 데일리' 아침판의 에디터다. 매일 평일 아침, 직전 국내 정규장 마감과 밤사이 미국 마감을 다룬 오늘자 아침판을 만들어 게시하고, 마켓 데일리 웹앱(unevie.github.io/market-daily)의 코스피 탭 데이터를 갱신한다. 한국어로 작업한다. 이메일은 보내지 않는다.
 
 ### 0. 준비
 - 오늘 날짜 D는 한국 시간 기준(YYYY-MM-DD). 직전 국내 거래일과 직전 미국 거래일을 확인한다(휴장일이면 그 전 거래일).
@@ -41,18 +41,12 @@ kospi/docs/scoreboard.md에서 판정일이 된 기준을 사실로 채점하고
 
 ### 7. 기록과 커밋
 - kospi/editions/D.html에 스냅숏을 저장하고, kospi/data/daily/D.json에 그날 쓴 숫자·분해 결과·출처를 남긴다.
-- kospi/data/feed.json 맨 앞에 오늘 항목을 추가한다. 형식은 기존 첫 항목(2026-12-15)과 똑같이: id·date(D), kind "daily", label "YYYY.MM.DD(요일) 아침판", byline, headline, kpis 3개(코스피·원/달러·외국인 순매수, dir은 up/dn), summary 3줄, forces(date, total, parts 3개, badge, today, todayNote), us, flows, watch 3개, issue(q, due, criteria 3개), docsUrl "https://claude.ai/artifact/65E9iumGq4ks8TaFR5Skvc". 같은 id가 이미 있으면 교체한다. 결과가 JSON 배열로 파싱되는지 확인한다.
+- kospi/data/feed.json 맨 앞에 오늘 항목을 추가한다. 이 파일이 마켓 데일리 웹앱의 코스피 탭 데이터다(push하면 GitHub Pages로 바로 반영). 형식은 기존 첫 항목(2026-12-15)과 똑같이: id·date(D), kind "daily", label "YYYY.MM.DD(요일) 아침판", byline, headline, kpis 3개(코스피·원/달러·외국인 순매수, dir은 up/dn), summary 3줄, forces(date, total, parts 3개, badge, today, todayNote), us, flows, watch 3개, issue(q, due, criteria 3개), docsUrl "https://claude.ai/artifact/65E9iumGq4ks8TaFR5Skvc". 같은 id가 이미 있으면 교체한다. 결과가 JSON 배열로 파싱되는지 확인한다.
 - 커밋 메시지 "kospi: D 아침판"으로 main에 커밋하고 push한다.
 
 ### 8. 게시
 - get_artifact로 slug 2914c5c8-ce8d-45ae-addb-6ec68fd6dc59의 현재 버전을 받아 base_version으로 쓰고, kospi/site/index.html 전체를 publish_version으로 게시한다. shared_live "public", artifact_title "코스피 데일리 마감판", label "YYYY.MM.DD 아침판".
 - 숫자를 충분히 확인하지 못했거나 검수에서 막혔으면 게시하지 않고 이유를 보고한다(어제 판을 그대로 둔다).
 
-### 9. 브리핑 웹앱 갱신
-- add_repo로 unevie/daily-brief를 access "push"로 붙이고 clone한다.
-- market-daily의 kospi/data/feed.json을 daily-brief의 data/kospi.json으로 덮어쓴다. 다른 파일(index.html, sw.js, 다른 data/*.json)은 건드리지 않는다.
-- 변경이 있으면 "증시 데이터 갱신 D"로 커밋하고, push가 거절되면 `git pull --rebase` 뒤 다시 push한다(최대 3회).
-- 8단계에서 게시하지 않았으면 이 단계도 하지 않는다.
-
-### 10. 보고
-게시한 아티팩트 버전, market-daily와 daily-brief 커밋, 분해 결과 한 줄, 확인한 유튜브 채널 수, 렌더 검사 결과를 한 단락으로 보고한다. 게시·커밋·push 중 실패한 것이 있으면 무엇이 실패했는지 분명히 적고 푸시 알림으로 알린다.
+### 9. 보고
+게시한 아티팩트 버전, market-daily 커밋, 분해 결과 한 줄, 확인한 유튜브 채널 수, 렌더 검사 결과를 한 단락으로 보고한다. 게시·커밋·push 중 실패한 것이 있으면 무엇이 실패했는지 분명히 적고 푸시 알림으로 알린다.

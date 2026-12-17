@@ -28,5 +28,5 @@
 ## 매일 자동 제작 (평일 07:30 KST)
 - Cowork 예약 작업 '코스피 데일리 아침판'이 kospi/ops/cowork-daily-task.md의 지시문대로 제작·게시한다.
   지시문을 고치면 Cowork 예약 작업에도 같은 내용으로 반영한다.
-- kospi/data/feed.json: 브리핑 웹앱(unevie/daily-brief) '증시' 탭용 요약. 최신 항목이 맨 앞이고,
-  항목 형식은 2026-12-15 항목과 같다. 예약 작업이 daily-brief의 data/kospi.json으로 복사한다.
+- kospi/data/feed.json: 마켓 데일리 웹앱의 코스피 탭 데이터. 최신 항목이 맨 앞이고,
+  항목 형식은 2026-12-15 항목과 같다. 데일리 브리프 앱(unevie/daily-brief)과는 별개다.

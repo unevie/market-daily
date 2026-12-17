@@ -5,6 +5,12 @@
 - us/     미국증시 데일리 (준비 중)
 - shared/ 공통 시세 데이터, 렌더 검사 등 공통 스크립트
 
+## 웹앱 (마켓 데일리)
+- 저장소 최상위 index.html·sw.js·manifest.webmanifest·icons/가 GitHub Pages 웹앱이다
+  (https://unevie.github.io/market-daily/). 데일리 브리프 앱과는 따로 운영한다.
+- 판마다 <판>/data/feed.json을 읽는다. 새 판은 index.html의 BOARDS에 한 줄 더한다.
+- 앱 화면(index.html 등)을 바꾸면 sw.js의 SHELL 버전을 올린다.
+
 ## 공통 절대 규칙
 - 숫자는 오늘 웹에서 직접 확인한 것만 쓴다. 기억이나 짐작으로 채우지 않는다.
 - 매체별 수치가 다르면 대표값 하나를 쓰고 나머지는 각주에 적는다. 추정치는 '추정'으로 표시한다.
