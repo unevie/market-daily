@@ -53,8 +53,10 @@
 
 ## 유튜브 10개 채널
 
-목록·핸들·채널 ID는 kospi/data/youtube_channels.json. 수집은 `python3 kospi/scripts/youtube_latest.py --days 3 --save`
-(채널 RSS, API 키 불필요)로 하고, 결과는 kospi/data/youtube/YYYY-MM-DD.json에 남는다.
+목록·핸들·채널 ID는 kospi/data/youtube_channels.json. 수집은 `python3 kospi/scripts/youtube_latest.py --since <발행일-3일> --per 0 --save`
+(채널 RSS, API 키 불필요. 12/17 판이면 --since 2026-12-14)로 하고, 결과는 kospi/data/youtube/YYYY-MM-DD.json에 남는다.
+그다음 `python3 kospi/scripts/youtube_embed.py --date YYYY-MM-DD`로 지면의 `const YT=` 줄을 채운다.
+지면에서 채널명을 누르면 발행일 3일 전 0시 이후 그 채널의 새 영상 목록(날짜·링크, 쇼츠 표시)이 펼쳐진다.
 채널마다 직전 1~3일 사이 최신 시장 관련 영상을 1개 고르고(쇼츠는 제외), 제목과 업로더가 쓴 설명 문구로 요지를 의역해 신중·중립·기회 라벨을 붙인다. 카드에는 업로드 날짜를 적는다.
 
 - 제목 속 '사라·팔아라' 같은 매매 지시는 옮기지 않고 관점으로 바꿔 쓴다.
@@ -62,6 +64,7 @@
 - 출연자 개인 견해이며 본편 요약이 아님을 하단에 적는다.
 - 스크립트가 실패한 채널만 채널 페이지(/videos)를 직접 확인하고, 그래도 못 찾으면 빼고 그렇다고 밝힌다.
 - 지면의 섹션 제목·막대·하단 대상 목록도 채널 수에 맞춘다.
+- 카드 구조는 `<div class="yc" data-h="채널 핸들">` 안에 `button.ch`(채널명), `a.yt`(고른 영상), `p.ys`(요지), 빈 `div.yl`을 둔다. data-h는 youtube_channels.json의 handle과 같아야 목록이 붙는다.
 
 ## 쟁점과 채점
 

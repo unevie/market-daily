@@ -6,6 +6,7 @@ kospi/data/youtube_channels.json의 채널마다 RSS(최근 15개)를 읽어
 
   python3 kospi/scripts/youtube_latest.py                # 최근 3일, 채널당 5개, 화면 출력
   python3 kospi/scripts/youtube_latest.py --days 2 --save   # kospi/data/youtube/YYYY-MM-DD.json 저장
+  python3 kospi/scripts/youtube_latest.py --since 2026-12-14 --per 0 --save   # 그 날짜 0시(KST)부터 전부
 
 - 표준 라이브러리만 쓴다.
 - 쇼츠는 is_short로 표시만 하고 고르는 것은 사람(또는 예약 작업)이 한다.
@@ -57,21 +58,22 @@ def fetch(ch):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--days", type=float, default=3, help="지금부터 며칠 전까지 (기본 3)")
-    ap.add_argument("--per", type=int, default=5, help="채널당 최대 영상 수 (기본 5)")
+    ap.add_argument("--since", help="YYYY-MM-DD 0시(KST)부터 (주면 --days 대신 씀)")
+    ap.add_argument("--per", type=int, default=5, help="채널당 최대 영상 수 (기본 5, 0이면 제한 없음)")
     ap.add_argument("--desc", type=int, default=500, help="설명 최대 글자 수 (기본 500)")
     ap.add_argument("--save", action="store_true", help="kospi/data/youtube/오늘.json으로 저장")
     a = ap.parse_args()
 
     chans = json.loads(CHANNELS.read_text(encoding="utf-8"))["channels"]
     now = datetime.now(KST)
-    cutoff = (now - timedelta(days=a.days)).strftime("%Y-%m-%d %H:%M")
+    cutoff = f"{a.since} 00:00" if a.since else (now - timedelta(days=a.days)).strftime("%Y-%m-%d %H:%M")
     with ThreadPoolExecutor(max_workers=6) as ex:
         res = list(ex.map(fetch, chans))
     for r in res:
         r["latest_any"] = r["videos"][0]["published_kst"] if r["videos"] else None
-        r["videos"] = [dict(v, description=v["description"][:a.desc]) for v in r["videos"] if v["published_kst"] >= cutoff][:a.per]
+        r["videos"] = [dict(v, description=v["description"][:a.desc]) for v in r["videos"] if v["published_kst"] >= cutoff][:a.per or None]
 
-    out = {"collected_kst": now.strftime("%Y-%m-%d %H:%M"), "window_days": a.days, "channels": res}
+    out = {"collected_kst": now.strftime("%Y-%m-%d %H:%M"), "since_kst": cutoff, "channels": res}
     if a.save:
         OUT_DIR.mkdir(parents=True, exist_ok=True)
         p = OUT_DIR / f"{now:%Y-%m-%d}.json"
@@ -81,7 +83,7 @@ def main():
         if r.get("error"):
             print(f"\n[{r['channel']}] 실패: {r['error']}")
             continue
-        print(f"\n[{r['channel']}] 최근 {a.days:g}일 {len(r['videos'])}개 (가장 최근 업로드 {r['latest_any']})")
+        print(f"\n[{r['channel']}] {cutoff} 이후 {len(r['videos'])}개 (가장 최근 업로드 {r['latest_any']})")
         for v in r["videos"]:
             tag = " [쇼츠]" if v["is_short"] else ""
             views = f"{v['views']:,}회" if v["views"] is not None else "조회수 없음"

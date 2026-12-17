@@ -15,13 +15,14 @@
 - 분해: `python3 kospi/model/decompose.py --date YYYY-MM-DD [--sox-prev 4.24] [--forecast --sox-last -3.07] [--refit]`
   - 계수는 작업지시서 값(0.12 / 0.93 / 0.39, SOXX = 0.05 + 2.18·S&P). 월 1회 `--refit`으로 확인.
   - SOXX 당일 값이 없으면 필라델피아 반도체지수 등락률을 `--sox-*`로 넣고 지면에 '추정' 표시.
-- 유튜브 최신 영상: `python3 kospi/scripts/youtube_latest.py --days 3 --save` (채널 RSS, 키 불필요)
+- 유튜브 최신 영상: `python3 kospi/scripts/youtube_latest.py --since <발행일-3일> --per 0 --save` (채널 RSS, 키 불필요)
+  → `python3 kospi/scripts/youtube_embed.py --date YYYY-MM-DD` 로 지면 채널별 3일 목록(const YT) 갱신
 - 렌더 검사: `node shared/scripts/check_render.js kospi/site/index.html`
 
 ## 산출물
 - kospi/site/index.html 갱신 → 렌더 검사 통과 → kospi/editions/에 스냅숏 → 커밋
 - kospi/site/index.html은 내용 블록만 바꾸고 레이아웃·CSS·스크립트 구조는 유지한다
-  (PTS 하루 경로, CAL 일정, QZ 1분 공부, D 2년 종가 배열).
+  (PTS 하루 경로, CAL 일정, QZ 1분 공부, D 2년 종가 배열, YT 채널별 3일 영상 목록).
 - 게시: Claude 아티팩트 slug 2914c5c8-ce8d-45ae-addb-6ec68fd6dc59,
   shared_live "public", artifact_title "코스피 데일리 마감판", base_version은 직전 게시 버전.
 - 커밋 메시지: "kospi: YYYY-MM-DD 아침판"
