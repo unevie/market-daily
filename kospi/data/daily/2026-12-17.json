@@ -74,10 +74,12 @@
     "alt_with_sox_index": 2.53
   },
   "youtube": {
-    "checked": 9,
-    "cautious": 1,
+    "checked": 10,
+    "cautious": 3,
     "neutral": 6,
-    "opportunity": 2
+    "opportunity": 1,
+    "source": "kospi/data/youtube/2026-12-17.json (RSS)",
+    "revised": "12/17 오전 RSS 기준으로 다시 고름(처음 게시본은 9개 채널, 채널 페이지 기준)"
   },
   "render_check": "node 없음. 인앱 브라우저에서 1280·390px 가로 넘침 없음, 스크립트 오류 없음, 추세·하루 경로 차트 그려짐 확인",
   "vix": "미확인",
