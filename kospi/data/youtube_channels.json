@@ -1,59 +1,66 @@
 {
-  "as_of": "2026-12-15",
+  "as_of": "2026-12-17",
   "channels": [
     {
       "name": "삼프로TV",
       "handle": "@3protv",
       "subscribers": "304만",
-      "check": "/videos 페이지"
+      "channel_id": "UChlv4GSd7OQl3js-jkLOnFA"
     },
     {
       "name": "슈카월드",
       "handle": "@syukaworld",
       "subscribers": "375만",
-      "check": "/videos 페이지"
+      "channel_id": "UCsJ6RuBiTVWRX156FVbeaGg"
     },
     {
       "name": "소수몽키",
       "handle": "@sosumonkey",
       "subscribers": "116만",
-      "check": "/videos 페이지"
+      "channel_id": "UCC3yfxS5qC6PCwDzetUuEWg"
     },
     {
       "name": "언더스탠딩",
       "handle": "@understanding.",
       "subscribers": "142만",
-      "check": "채널명 검색(업로드순)"
+      "channel_id": "UCIUni4ScRp4mqPXsxy62L5w"
     },
     {
       "name": "머니코믹스",
       "handle": "@moneymoneycomics",
       "subscribers": "144만",
-      "check": "채널명 검색(업로드순)"
+      "channel_id": "UCJo6G1u0e_-wS-JQn3T-zEw"
     },
     {
       "name": "박종훈의 지식한방",
       "handle": "@kpunch",
       "subscribers": "125만",
-      "check": "채널명 검색(업로드순)"
+      "channel_id": "UCOB62fKRT7b73X7tRxMuN2g"
     },
     {
       "name": "증시각도기TV",
       "handle": "@koreanstockrider",
       "subscribers": "51.3만",
-      "check": "채널명 검색(업로드순)"
+      "channel_id": "UCdOjVxkj5JA0iDu3_xcsTyQ"
     },
     {
       "name": "장르만 여의도",
       "handle": "@JTBCSHOW",
       "subscribers": "71.5만",
-      "check": "채널명 검색(업로드순)"
+      "channel_id": "UCsqWTNmoaNPvsfeCgaD7BpQ"
     },
     {
       "name": "한경 코리아마켓",
       "handle": "@hk_koreamarket",
       "subscribers": "77만",
-      "check": "채널명 검색(업로드순)"
+      "channel_id": "UCGCGxsbmG_9nincyI7xypow"
+    },
+    {
+      "name": "채국장의 코스피2만행 머니버스",
+      "handle": "@chaegookjang",
+      "subscribers": "15.9만",
+      "channel_id": "UCl7_Zg4RdQbHx0kXaiKL-5g"
     }
-  ]
+  ],
+  "collect": "python3 kospi/scripts/youtube_latest.py (채널 RSS, API 키 불필요)"
 }
