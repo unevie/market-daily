@@ -24,3 +24,9 @@
 - 게시: Claude 아티팩트 slug 2914c5c8-ce8d-45ae-addb-6ec68fd6dc59,
   shared_live "public", artifact_title "코스피 데일리 마감판", base_version은 직전 게시 버전.
 - 커밋 메시지: "kospi: YYYY-MM-DD 아침판"
+
+## 매일 자동 제작 (평일 07:30 KST)
+- Cowork 예약 작업 '코스피 데일리 아침판'이 kospi/ops/cowork-daily-task.md의 지시문대로 제작·게시한다.
+  지시문을 고치면 Cowork 예약 작업에도 같은 내용으로 반영한다.
+- kospi/data/feed.json: 브리핑 웹앱(unevie/daily-brief) '증시' 탭용 요약. 최신 항목이 맨 앞이고,
+  항목 형식은 2026-12-15 항목과 같다. 예약 작업이 daily-brief의 data/kospi.json으로 복사한다.
