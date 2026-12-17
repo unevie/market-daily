@@ -8,7 +8,9 @@
 ## 웹앱 (마켓 데일리)
 - 저장소 최상위 index.html·sw.js·manifest.webmanifest·icons/가 GitHub Pages 웹앱이다
   (https://unevie.github.io/market-daily/). 데일리 브리프 앱과는 따로 운영한다.
-- 판마다 <판>/data/feed.json을 읽는다. 새 판은 index.html의 BOARDS에 한 줄 더한다.
+- 판 탭은 그 판의 전체 페이지를 앱 화면에 그대로 띄운다: 최신호 <판>/site/index.html,
+  지난 호 <판>/editions/YYYY-MM-DD.html. <판>/data/feed.json은 지난 호 목록(날짜·제목)에만 쓴다.
+  새 판은 index.html의 BOARDS에 한 줄 더한다.
 - 앱 화면(index.html 등)을 바꾸면 sw.js의 SHELL 버전을 올린다.
 
 ## 공통 절대 규칙

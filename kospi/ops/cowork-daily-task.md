@@ -41,7 +41,7 @@ kospi/docs/scoreboard.md에서 판정일이 된 기준을 사실로 채점하고
 
 ### 7. 기록과 커밋
 - kospi/editions/D.html에 스냅숏을 저장하고, kospi/data/daily/D.json에 그날 쓴 숫자·분해 결과·출처를 남긴다.
-- kospi/data/feed.json 맨 앞에 오늘 항목을 추가한다. 이 파일이 마켓 데일리 웹앱의 코스피 탭 데이터다(push하면 GitHub Pages로 바로 반영). 형식은 기존 첫 항목(2026-12-15)과 똑같이: id·date(D), kind "daily", label "YYYY.MM.DD(요일) 아침판", byline, headline, kpis 3개(코스피·원/달러·외국인 순매수, dir은 up/dn), summary 3줄, forces(date, total, parts 3개, badge, today, todayNote), us, flows, watch 3개, issue(q, due, criteria 3개), docsUrl "https://claude.ai/artifact/65E9iumGq4ks8TaFR5Skvc". 같은 id가 이미 있으면 교체한다. 결과가 JSON 배열로 파싱되는지 확인한다.
+- kospi/data/feed.json 맨 앞에 오늘 항목을 추가한다. 마켓 데일리 웹앱은 이 파일로 지난 호 목록을 만들고, 코스피 탭에는 kospi/site/index.html 전체를, 지난 호에는 kospi/editions/D.html을 띄운다(push하면 GitHub Pages로 바로 반영). 그래서 site와 editions 스냅숏, feed.json을 같은 커밋에 넣는다. 형식은 기존 첫 항목(2026-12-15)과 똑같이: id·date(D), kind "daily", label "YYYY.MM.DD(요일) 아침판", byline, headline, kpis 3개(코스피·원/달러·외국인 순매수, dir은 up/dn), summary 3줄, forces(date, total, parts 3개, badge, today, todayNote), us, flows, watch 3개, issue(q, due, criteria 3개), docsUrl "https://claude.ai/artifact/65E9iumGq4ks8TaFR5Skvc". 같은 id가 이미 있으면 교체한다. 결과가 JSON 배열로 파싱되는지 확인한다.
 - 커밋 메시지 "kospi: D 아침판"으로 main에 커밋하고 push한다.
 
 ### 8. 게시

@@ -1,5 +1,5 @@
 // 앱 화면은 캐시 우선, 브리핑 데이터는 네트워크 우선(오프라인이면 마지막 저장본)
-const SHELL = 'market-shell-v1';
+const SHELL = 'market-shell-v2';
 const DATA = 'market-data-v1';
 const SHELL_FILES = ['./', './index.html', './manifest.webmanifest', './icons/apple-touch-icon.png', './icons/icon-192.png'];
 

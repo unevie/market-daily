@@ -62,6 +62,10 @@ table.stack{width:100%;border-collapse:collapse;font-size:15px}
 .it{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 2px;cursor:pointer}
 .it .d{font-weight:800}.it .s{font-size:14px;color:var(--mute)}
 .soon{border:1px dashed var(--line);border-radius:12px;padding:20px;text-align:center;color:var(--mute);margin-top:12px}
+body.full header.top{display:none}
+body.full main{padding:0;max-width:none}
+iframe.ed{position:fixed;left:0;right:0;top:0;width:100%;height:calc(100dvh - 57px - env(safe-area-inset-bottom));border:0;background:#fff;padding-top:env(safe-area-inset-top)}
+.latest{position:fixed;right:12px;bottom:calc(68px + env(safe-area-inset-bottom));z-index:7;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:99px;background:var(--bar);color:#fff;font-weight:800;font-size:14px;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.25)}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(3,1fr);background:light-dark(rgba(255,255,255,.96),rgba(18,18,18,.96));border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);backdrop-filter:blur(10px)}
 nav.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;text-decoration:none;color:var(--mute);font-size:12px;font-weight:700}
 nav.tabs a svg{width:22px;height:22px}
@@ -87,31 +91,12 @@ const dir=x=>x==='up'?'up':x==='dn'?'dn':'';
 const table=(head,rows)=>`<table class="stack"><thead><tr>${head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td data-l="${esc(head[i])}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 
 // 판 정의: 새 판(미국)은 여기에 한 줄 추가하고 <판>/data/feed.json을 만들면 된다
-const BOARDS={kospi:{name:'코스피 데일리 아침판',feed:'kospi/data/feed.json',pfx:'k-',tab:'코스피'},
-              us:{name:'미국증시 데일리',feed:'us/data/feed.json',pfx:'u-',tab:'미국'}};
+// site: 최신호 전체 페이지, ed: 지난 호 전체 페이지(<판>/editions/YYYY-MM-DD.html)
+const BOARDS={kospi:{name:'코스피 데일리 아침판',feed:'kospi/data/feed.json',site:'kospi/site/index.html',ed:'kospi/editions/',pfx:'k-',tab:'코스피'},
+              us:{name:'미국증시 데일리',feed:'us/data/feed.json',site:'us/site/index.html',ed:'us/editions/',pfx:'u-',tab:'미국'}};
 const DATA={kospi:[],us:[]};
 let arcKind='kospi';
 
-function edition(d){
-  const sg=v=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(2);
-  let h=`<div class="trow"><h2 class="t">${esc(d.label)}</h2>${url(d.docsUrl)?`<a class="btn" href="${esc(d.docsUrl)}" target="_blank" rel="noopener">전체 브리핑 보기</a>`:''}</div><div class="by">${esc(d.byline||'')}</div>`,k=0;
-  const H=(t,s)=>`<h3>${++k}. ${esc(t)}${s?`<small>${esc(s)}</small>`:''}</h3>`;
-  if(d.headline) h+=`<div class="concl"><span>오늘의 한 장</span>${esc(d.headline)}</div>`;
-  if(d.kpis?.length) h+=`<div class="nums">${d.kpis.map(x=>`<div class="num"><div class="m">${esc(x.k)}</div><div class="v">${esc(x.v)}</div><div class="c ${dir(x.dir)}">${esc(x.c||'')}</div></div>`).join('')}</div>`;
-  if(d.summary?.length) h+=H('세 줄 요약')+`<ol class="sum">${d.summary.map(s=>`<li>${bold(s)}</li>`).join('')}</ol>`;
-  const f=d.forces;
-  if(f?.parts?.length){
-    const mx=Math.max(2,...f.parts.map(p=>Math.abs(p.v)),Math.abs(f.total||0));
-    const bar=v=>{const w=Math.abs(v)/mx*50;return `<b class="${v>=0?'up':'dn'}" style="left:${v>=0?50:50-w}%;width:${w}%"></b>`};
-    h+=H('시장을 움직인 힘',`${f.date||''} 등락 분해(%p)`)+`<div class="fx">${f.parts.map(p=>`<div class="r"><span>${esc(p.k)}<small>${esc(p.sub||'')}</small></span><div class="trk">${bar(p.v)}</div><span class="v ${p.v>=0?'up':'dn'}">${sg(p.v)}</span></div>`).join('')}${f.total!=null?`<div class="r tot"><span><b>실제 등락</b></span><div class="trk">${bar(f.total)}</div><span class="v ${f.total>=0?'up':'dn'}">${sg(f.total)}%</span></div>`:''}</div>${f.badge?`<span class="badge">${esc(f.badge)}</span>`:''}${f.today?`<div class="note"><b>오늘 해외 요인만으로 본 예상</b> ${esc(f.today)}${f.todayNote?`<br>${esc(f.todayNote)}`:''}</div>`:''}`;
-  }
-  if(d.us?.length) h+=H('밤사이 미국')+`<div class="nums">${d.us.map(x=>`<div class="num"><div class="m">${esc(x.k)}</div><div class="v ${dir(x.dir)}">${esc(x.v)}</div></div>`).join('')}</div>`;
-  if(d.flows?.length) h+=H('수급','억원')+table(['주체','코스피','코스닥','한 줄'],d.flows.map(x=>[`<b>${esc(x.who)}</b>`,`<span class="${sgn(x.kospi)}">${esc(x.kospi)}</span>`,`<span class="${sgn(x.kosdaq)}">${esc(x.kosdaq)}</span>`,esc(x.note||'')]));
-  if(d.watch?.length) h+=H('오늘의 관찰 포인트')+`<ul class="watch">${d.watch.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
-  const i=d.issue;
-  if(i?.q) h+=H('쟁점 한 판',i.due||'')+`<div class="iss"><b>${esc(i.q)}</b>${i.criteria?.length?`<ol>${i.criteria.map(c=>`<li>${esc(c)}</li>`).join('')}</ol>`:''}</div>`;
-  return h+`<p class="dis">정보 제공용이며 특정 종목의 매수·매도를 권유하지 않습니다. 투자 판단과 책임은 투자자 본인에게 있습니다. 수치 출처와 매체별 차이는 전체 브리핑의 고지란에 있습니다.</p>`;
-}
 function archive(){
   const q=($('#q')?.value||'').trim().toLowerCase();
   const list=DATA[arcKind].filter(d=>!q||JSON.stringify(d).toLowerCase().includes(q));
@@ -124,6 +109,7 @@ function route(keep){
   else if(h==='us')tab='us';
   else for(const [k,b] of Object.entries(BOARDS)) if(h.startsWith(b.pfx)){tab=k;id=h.slice(b.pfx.length)}
   document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.dataset.t===tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  document.body.classList.toggle('full',tab!=='archive'&&DATA[tab].length>0);
   if(tab==='archive'){
     $('#ttl').firstChild.textContent='지난 호';
     $('#sub').textContent=Object.entries(BOARDS).map(([k,b])=>`${b.tab} ${DATA[k].length}`).join(' · ');
@@ -135,8 +121,15 @@ function route(keep){
   const B=BOARDS[tab],arr=DATA[tab],d=(id&&arr.find(x=>x.id===id))||arr[0];
   $('#ttl').firstChild.textContent=B.name;
   $('#sub').textContent=d?(d===arr[0]?`최신호 ${d.label}`:`지난 호 ${d.label}`):(tab==='us'?'준비 중':'저장된 호 없음');
-  const back=d&&d!==arr[0]?`<a class="cur" href="#${tab}">← 최신호로</a>`:'';
-  $('#view').innerHTML=d?back+edition(d):(tab==='us'?'<div class="soon"><b>미국증시 데일리는 준비 중입니다.</b><br>시작하면 이 탭에 매일 마감판이 올라옵니다.</div>':'<p class="empty">아직 저장된 호가 없어요.</p>');
+  if(d){
+    const latest=d===arr[0],src=latest?`${B.site}?v=${encodeURIComponent(d.id)}`:`${B.ed}${encodeURIComponent(d.id)}.html`;
+    const cur=$('#view iframe.ed');
+    if(!(cur&&cur.dataset.src===src)) $('#view').innerHTML=`<iframe class="ed" data-src="${esc(src)}" src="${esc(src)}" title="${esc(B.name+' '+d.label)}"></iframe>${latest?'':`<a class="latest" href="#${tab}">최신호로</a>`}`;
+    document.title=`${B.tab} ${d.label} · 마켓 데일리`;
+    return;
+  }
+  document.title='마켓 데일리';
+  $('#view').innerHTML=tab==='us'?'<div class="soon"><b>미국증시 데일리는 준비 중입니다.</b><br>시작하면 이 탭에 매일 마감판이 올라옵니다.</div>':'<p class="empty">아직 저장된 호가 없어요.</p>';
   window.scrollTo(0,typeof keep==='number'?keep:0);
 }
 $('#view').addEventListener('click',e=>{const b=e.target.closest('.it');if(b)location.hash=BOARDS[b.dataset.k].pfx+b.dataset.d});
