@@ -1,9 +1,11 @@
-# Cowork 예약 작업: 코스피 데일리 아침판
+# 예약 작업: 코스피 데일리 아침판
+
+클라우드 예약 작업 '코스피 데일리 아침판'(Claude Code, 저장소 unevie/market-daily)이 이 지시문을 읽어 따른다.
+지시문을 고치면 main에 push하는 것만으로 다음 실행부터 반영된다.
 
 - 이름: 코스피 데일리 아침판
 - 일정: 평일(월~금) 오전 7시 30분, Asia/Seoul (cron `30 7 * * 1-5`)
-- 필요한 연결: Google Sheets, GitHub(add_repo, unevie/market-daily만), Claude 아티팩트 도구
-- 아래 '지시문' 전체를 Cowork 예약 작업의 지시문에 붙여 넣는다.
+- 필요한 연결: Google Sheets, GitHub(unevie/market-daily push), Claude 아티팩트 도구
 
 ---
 
@@ -13,7 +15,7 @@
 
 ### 0. 준비
 - 오늘 날짜 D는 한국 시간 기준(YYYY-MM-DD). 직전 국내 거래일과 직전 미국 거래일을 확인한다(휴장일이면 그 전 거래일).
-- add_repo로 unevie/market-daily를 access "push"로 붙이고 안내대로 clone한다.
+- 저장소 unevie/market-daily가 체크아웃된 상태에서 시작한다(없으면 clone한다). main 최신으로 맞춘 뒤 작업한다.
 - 저장소의 CLAUDE.md, kospi/CLAUDE.md, kospi/docs/content-rules.md, kospi/docs/scoreboard.md를 먼저 읽고 그 규칙을 그대로 따른다. 특히 숫자는 오늘 웹에서 직접 확인한 것만 쓰고, 매수·매도 권유 표현은 쓰지 않으며, 제목·헤딩에 이모지를 쓰지 않는다.
 
 ### 1. 데이터 수집 (WebSearch, 매체 2곳 이상 교차 확인)
@@ -25,7 +27,7 @@
 ### 3. 분해 모형
 - Google Sheets 커넥터로 스프레드시트 1lAIIpGrzsKxeTIfIqHPSp64fTNita6VyaD7ZheW3xHU의 '원시시세' 탭에서 코스피(A:B), S&P500(D:E), SOXX(G:H)의 최근 값을 읽어, shared/data/raw/prices.csv(date,kospi,spx,soxx)에 아직 없는 날짜를 추가한다. 시트에 아직 없는 직전 거래일 코스피 종가는 1단계에서 확인한 값으로 넣는다.
 - `python3 kospi/model/decompose.py --date <직전 국내 거래일> --forecast`를 실행한다. 그날 쓴 SOXX 값이 시트에 없으면 필라델피아 반도체지수 등락률을 `--sox-prev`/`--sox-last`로 넣고 지면에 '추정'으로 표시한다.
-- 결과(글로벌·반도체 공급망·국내 몫 %p, 해외 주도일 여부, 오늘 예상치)를 지면의 '시장을 움직인 힘'에 쓴다.
+- 결과(미국 시장·미국 반도체·국내 몫 %p, 셋의 합 = 실제 등락, 해외 주도일 여부, 오늘 예상치)를 지면의 '시장을 움직인 힘'에 쓴다. 지면 표기는 content-rules.md의 '지면 표기' 규칙을 따른다.
 
 ### 4. HTML 갱신
 - kospi/site/index.html을 템플릿으로 쓴다. 레이아웃·CSS·스크립트 구조와 섹션 순서는 유지하고 내용만 오늘 데이터로 바꾼다.
