@@ -27,8 +27,9 @@
   shared_live "public", artifact_title "코스피 데일리 마감판", base_version은 직전 게시 버전.
 - 커밋 메시지: "kospi: YYYY-MM-DD 아침판"
 
-## 매일 자동 제작 (평일 07:30 KST)
-- 클라우드 예약 작업 '코스피 데일리 아침판'(평일 07:30 KST)이 kospi/ops/cowork-daily-task.md를 읽어 그대로 제작·게시한다.
+## 자동 제작 (평일 아침판, 토요일 주간판, 일요일 휴무)
+- 07:30 전 완료가 목표라 06:10 KST에 시작한다. 토요일은 클라우드 예약 작업 '코스피 주간판'이 kospi/ops/weekly-task.md대로 만든다.
+- 클라우드 예약 작업 '코스피 데일리 아침판'(평일 06:10 KST)이 kospi/ops/cowork-daily-task.md를 읽어 그대로 제작·게시한다.
   지시문 파일을 고쳐 push하면 다음 실행부터 반영된다.
 - 마켓 데일리 웹앱 코스피 탭은 kospi/site/index.html 전체를 그대로 보여 주고, 지난 호는 kospi/editions/에서 연다.
 - kospi/data/feed.json: 웹앱 지난 호 목록용 요약. 최신 항목이 맨 앞이고,

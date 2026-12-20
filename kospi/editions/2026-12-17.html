@@ -159,6 +159,10 @@ body[data-hz=long] .acct [data-hzt=short],body[data-hz=short] .acct [data-hzt=lo
 @media(max-width:860px){.wx{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .wx .light{gap:10px;padding:10px 12px;align-items:start}.wx .lamp{flex-direction:column;gap:3px;padding:5px 4px}.wx .lamp i{width:9px;height:9px}
 @media(max-width:520px){.wx{grid-template-columns:minmax(0,1fr);gap:8px}}
+.vol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 14px}
+.vol div{background:var(--panel);border-radius:8px;padding:8px 10px}
+.vol span{display:block;font-size:12px;color:var(--sub)}.vol b{font-size:17px;font-variant-numeric:tabular-nums}.vol small{display:block;font-size:12px}
+@media(max-width:520px){.vol{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
 .lights{display:grid;gap:10px;margin-top:12px}
 .light{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;background:var(--panel);border-radius:8px;padding:10px 14px}
