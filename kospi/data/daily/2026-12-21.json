@@ -1,0 +1,166 @@
+{
+ "edition": "2026-12-21",
+ "kind": "daily",
+ "covers": {
+  "kr_close": "2026-12-18",
+  "us_close": "2026-12-18"
+ },
+ "produced": "2026-12-21 06시대 KST 클라우드 예약 작업",
+ "kospi": {
+  "close": 5150.48,
+  "pct": -0.06,
+  "chg": -3.18,
+  "prev": 5153.66,
+  "open": 5145.57,
+  "high": 5236.44,
+  "high_pct": 1.61,
+  "low": 5113.76,
+  "low_pct": -0.77,
+  "sources": "연합뉴스(서플)·SBS Biz·MTN·뉴스투데이(검색 요약)"
+ },
+ "kosdaq": {
+  "close": 746.92,
+  "pct": 0.47
+ },
+ "trading_value_eok": {
+  "kospi": 156345,
+  "kosdaq": 76860,
+  "vs_prev_pct": {
+   "kospi": 22.4,
+   "kosdaq": 9.8
+  },
+  "volume_shares": "미확인(두 곳 확인 못 함)"
+ },
+ "flows_eok": {
+  "kospi": {
+   "foreign": -2938,
+   "institution": 4228,
+   "individual": -2008,
+   "other_corp_calc": 718
+  },
+  "kosdaq": {
+   "foreign": 719,
+   "institution": 1059,
+   "individual": -1475
+  },
+  "alt": "코스피 외국인 −2,966·개인 −1,986·기관 +4,234, 코스닥 외국인 +724·개인 −1,479. 주간판 확정 보도 외국인 −2,949(뉴스투데이)",
+  "source": "연합뉴스 마감 집계(서플 게재) 대표값",
+  "foreign_streak": 11,
+  "foreign_dec_total": "11거래일 13조원 넘게(SBS Biz)"
+ },
+ "week_flows_eok": {
+  "foreign": -53703,
+  "institution": 22112,
+  "individual": 3574,
+  "samsung_hynix_foreign_sell": "약 3.4조(63% 계산값)",
+  "source": "주간 전망 보도(브릿지경제·네이트)"
+ },
+ "krw": {
+  "close_1530": 1338.1,
+  "chg": -6.7,
+  "source": "SBS Biz"
+ },
+ "stocks": {
+  "SK하이닉스": [
+   1225000,
+   0.08
+  ],
+  "삼성전자": [
+   178100,
+   -0.5
+  ],
+  "마이크론_US": [
+   806.37,
+   -6.22,
+   "GazeWire 단일 출처"
+  ]
+ },
+ "us_1218": {
+  "dow": [
+   49574.63,
+   1.23
+  ],
+  "spx": [
+   7301.33,
+   1.46
+  ],
+  "nasdaq": [
+   24888.18,
+   1.92
+  ],
+  "soxx_pct": -0.03,
+  "soxx_close": 148.74,
+  "sox": "매체별 상승·하락 표기 엇갈림(주간판: +0.14% 10,194.41)",
+  "ust10y": 4.98,
+  "ust2y": 4.81,
+  "vix": "미확인",
+  "hynix_adr": "미확인",
+  "k200_night": "미확인",
+  "source": "연합뉴스·SBS Biz, 구글 시트 원시시세, Advisor Perspectives"
+ },
+ "decompose": {
+  "date": "2026-12-18",
+  "global_pp": 2.97,
+  "semi_pp": 0.67,
+  "domestic_pp": -3.7,
+  "actual": -0.06,
+  "foreign_led": true,
+  "semi_source": "SOXX(시트)"
+ },
+ "forecast_1221": {
+  "spx_pct": 1.46,
+  "semi_excess": -3.25,
+  "expected_pct": 0.21,
+  "level": 5161,
+  "shown": "약 +0.2%",
+  "foreign_led": true
+ },
+ "trend": {
+  "ma20": 5118.36,
+  "ma60": 5617.28,
+  "ma120": 6260.41,
+  "ret60d": -26.5,
+  "ret250d": 24.6
+ },
+ "youtube": {
+  "checked": 9,
+  "new_since_1218": 7,
+  "no_new": [
+   "소수몽키",
+   "한경 코리아마켓"
+  ],
+  "cautious": 5,
+  "neutral": 4,
+  "opportunity": 0,
+  "source": "kospi/data/youtube/2026-12-21.json (RSS, 12/21 06:11 수집)"
+ },
+ "analysts": [
+  "NH투자증권 이상준: 주간 4,800~5,800, 저가 매수 유입으로 반등 가능성에 무게",
+  "신한투자증권 노동길: 외국인 매도일 지수 방어력·변동성 안정 확인이 먼저"
+ ],
+ "scoring": {
+  "2026-12-17 issue": "① 충족(주간판 기준, 매체별 차이 주석), ②③ 12/21 마감 대기",
+  "2026-12-19 issue": "대기(12/24)"
+ },
+ "new_issue": {
+  "q": "마이크론 '전망 실망', 한국 메모리 대형주로 번질까",
+  "due": "2026-12-23",
+  "criteria": [
+   "12/21 발표 12월 1~20일 반도체 수출 전년 동기 대비 증가",
+   "12/23 SK하이닉스 종가 ≥ 122만5,000원",
+   "12/23 삼성전자 종가 ≥ 17만8,100원"
+  ],
+  "rule": "둘 이상 충족이면 '안 번진다'"
+ },
+ "quiz": "가이던스",
+ "render_check": "check_render.js PASS 1280·390px",
+ "unverified": [
+  "SK하이닉스 ADR",
+  "VIX",
+  "코스피200 야간선물",
+  "거래량(주)",
+  "기관 세부",
+  "금요일 외국인 종목별"
+ ],
+ "webfetch_note": "언론사 도메인 WebFetch 차단, WebSearch 결과로 교차 확인"
+}
