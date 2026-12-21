@@ -108,6 +108,7 @@ dialog.tdlg::backdrop{background:rgba(0,0,0,.45)}
 .lead5 div b{display:block;font-size:14px}
 .lead5 div i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
 .lead5 div.now{outline:2px solid var(--ink)}
+.lead5 div small{display:block;margin-top:3px;font-size:11px;color:var(--sub);font-variant-numeric:tabular-nums}
 .thermo{margin-top:10px}
 .tbar{position:relative;height:16px;border-radius:99px;background:linear-gradient(90deg,var(--dn),#9a9a9a 50%,var(--up))}
 .tbar i{position:absolute;top:-6px;width:6px;height:28px;border-radius:3px;background:var(--bg);box-shadow:0 0 0 2px var(--ink)}
@@ -373,13 +374,14 @@ body[data-hz=long] .acct [data-hzt=short],body[data-hz=short] .acct [data-hzt=lo
 
 <h3 style="margin-top:18px">최근 5거래일, 그날 가장 센 힘</h3>
 <div class="lead5">
-<div><span class="tag">12/14</span><b class="up">+1.32%</b><i style="background:var(--a3)"></i>미국 반도체</div>
-<div><span class="tag">12/15</span><b class="dn">−2.36%</b><i style="background:var(--a1)"></i>미국 시장</div>
-<div><span class="tag">12/16</span><b class="up">+0.59%</b><i style="background:var(--a1)"></i>미국 시장</div>
-<div><span class="tag">12/17</span><b class="up">+2.26%</b><i style="background:var(--a3)"></i>미국 반도체</div>
-<div class="now"><span class="tag">12/18</span><b class="dn">−0.06%</b><i style="background:var(--a5)"></i>국내 몫</div>
+<div><span class="tag">12/14</span><b class="up">+1.32%</b><i style="background:var(--a3)"></i>미국 반도체<small>1.75억주</small></div>
+<div><span class="tag">12/15</span><b class="dn">−2.36%</b><i style="background:var(--a1)"></i>미국 시장<small>2.21억주</small></div>
+<div><span class="tag">12/16</span><b class="up">+0.59%</b><i style="background:var(--a1)"></i>미국 시장<small>2.36억주</small></div>
+<div><span class="tag">12/17</span><b class="up">+2.26%</b><i style="background:var(--a3)"></i>미국 반도체<small>1.90억주</small></div>
+<div class="now"><span class="tag">12/18</span><b class="dn">−0.06%</b><i style="background:var(--a5)"></i>국내 몫<small>2.14억주</small></div>
 </div>
 <p class="tag" style="margin:6px 0 0">국내 몫은 12/17 −0.38%p, 12/18 −3.70%p로 이틀 연속 마이너스였습니다. 미국이 크게 오른 이틀 동안 한국은 그만큼 따라가지 못했다는 뜻입니다.</p>
+<p class="tag" style="margin:4px 0 0">칸 아래 숫자는 그날 코스피 거래량(한국거래소 마감 집계 보도 기준, 12/16은 단일 출처). 급락 다음 날 반등한 12/16에 가장 많았고, 미국 반도체가 끌어올린 12/17은 오히려 적었습니다. 다음 금융 일자별 시세는 집계 범위가 달라 6~12% 크게 나옵니다.</p>
 </div>
 <div>
 <h3>심리·수급 온도계 <span class="tag">가설 지표</span></h3>
