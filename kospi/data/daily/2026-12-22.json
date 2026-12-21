@@ -1,0 +1,189 @@
+{
+ "edition": "2026-12-22",
+ "kind": "daily",
+ "covers": {
+  "kr_close": "2026-12-21",
+  "us_close": "2026-12-21"
+ },
+ "produced": "2026-12-22 06시대 KST 클라우드 예약 작업",
+ "kospi": {
+  "close": 5290.34,
+  "pct": 2.72,
+  "chg": 139.86,
+  "prev": 5150.48,
+  "open": 5212.94,
+  "high": 5305.79,
+  "low": 5156.03,
+  "low_note": "단일 출처(위키트리)",
+  "sources": "뉴스핌·뉴데일리·아시아경제·제민일보·디지털타임스·서플(검색 요약)"
+ },
+ "kosdaq": {
+  "close": 759.19,
+  "pct": 1.64
+ },
+ "trading_value_eok": {
+  "kospi": 145245,
+  "kosdaq": 86907,
+  "alt": "14조5,250억·8조6,910억",
+  "vs_prev_pct": {
+   "kospi": -7.1,
+   "kosdaq": 13.1
+  },
+  "volume_shares": "미확인(코스피 1억9,347만주 단일 출처라 미기록)"
+ },
+ "flows_eok": {
+  "kospi": {
+   "foreign": -4210,
+   "institution": 12962,
+   "individual": -9076,
+   "other_corp_calc": 324
+  },
+  "kosdaq": {
+   "foreign": -1031,
+   "institution": 1284,
+   "individual": 46
+  },
+  "alt": "코스피 외국인 −4,136~−4,137·개인 −9,075, 기관 +12,982(일부), 코스닥 외국인 −1,025·개인 +52",
+  "source": "뉴스핌 마감 집계 대표값",
+  "foreign_streak": 12,
+  "foreign_k200_futures": 1379,
+  "foreign_top_buy": [
+   "현대차",
+   "KODEX 200",
+   "LG씨엔에스",
+   "NAVER"
+  ],
+  "foreign_top_sell": [
+   "삼성전자",
+   "삼성전자우",
+   "SK하이닉스",
+   "KODEX 레버리지",
+   "현대모비스",
+   "LG전자"
+  ],
+  "samsung_foreign_sell": -2727
+ },
+ "krw": {
+  "close_1530": 1332.4,
+  "chg": -5.7,
+  "open": 1342.0,
+  "source": "서플·청년일보"
+ },
+ "exports_dec1_20": {
+  "total_musd": 78858,
+  "total_yoy": 83.5,
+  "semi_musd": 39279,
+  "semi_yoy": 237.3,
+  "semi_share": 49.8,
+  "workdays": 15.5,
+  "daily_avg_yoy": 95.4,
+  "source": "관세청 잠정치(포인트경제·서울경제·뉴스1·아시아경제)"
+ },
+ "stocks": {
+  "현대차": [
+   314000,
+   15.23
+  ],
+  "삼성전자": [
+   185600,
+   4.21
+  ],
+  "SK하이닉스": [
+   1247000,
+   1.8
+  ]
+ },
+ "us_1221": {
+  "dow": [
+   49799.24,
+   0.45
+  ],
+  "spx": [
+   7346.49,
+   0.62
+  ],
+  "nasdaq": [
+   25017.28,
+   0.52
+  ],
+  "alt": "Business Upturn: S&P 7,344.23(+0.59%), 다우 49,830.80(+0.52%), 나스닥 24,956.03(+0.27%)",
+  "sox": "마감 미확인, 장중(10:15 ET) −1.73%",
+  "anthropic_pct": -9.27,
+  "ust10y": "장중 5.00~5.01%",
+  "vix": "미확인(12/18 17.39 단일 출처)",
+  "hynix_adr": "미확인",
+  "k200_night": "미확인",
+  "source": "블루밍비트, Business Upturn, 더페어, Benzinga(검색 요약)"
+ },
+ "decompose": {
+  "date": "2026-12-21",
+  "global_pp": 1.35,
+  "semi_pp": -1.27,
+  "domestic_pp": 2.63,
+  "actual": 2.72,
+  "foreign_led": true,
+  "semi_source": "SOXX 12/18(시트)"
+ },
+ "forecast_1222": {
+  "spx_pct": 0.62,
+  "sox_pct_used": -1.73,
+  "semi_excess": -3.13,
+  "expected_pct": -0.52,
+  "level": 5263,
+  "shown": "약 −0.5% (추정)",
+  "spx_only": "약 +0.7%",
+  "note": "SOX 마감 미확인, 장중 값으로 추정"
+ },
+ "trend": {
+  "ma20": 5147.45,
+  "ma60": 5588.49,
+  "ma120": 6234.41,
+  "ret60d": -24.6,
+  "ret250d": 28.7
+ },
+ "youtube": {
+  "checked": 9,
+  "rss_ok": 9,
+  "no_new_since_1219": [
+   "한경 코리아마켓"
+  ],
+  "no_market_video": [
+   "언더스탠딩"
+  ],
+  "cautious": 3,
+  "neutral": 6,
+  "opportunity": 0,
+  "source": "kospi/data/youtube/2026-12-22.json (RSS, 12/22 06:10 수집)"
+ },
+ "analysts": [
+  "대신증권 이경민: 수출·PCE로 실적과 거시 부담 완화 확인, 외국인 수급 개선 시 반등 탄력 강화",
+  "한국투자증권 김대준: 조정은 눈높이 하락과 외국인 이탈 탓, PCE 안정 시 심리 서서히 회복"
+ ],
+ "scoring": {
+  "2026-12-17 issue": "① 충족 ② 충족(124만7,000원) ③ 미충족(21일 −4,210억) → 이어졌다 2/3",
+  "2026-12-21 issue": "① 충족(반도체 수출 +237.3%), ②③ 12/23 대기",
+  "2026-12-19 issue": "대기(12/24), 21일 외국인 순매도"
+ },
+ "new_issue": {
+  "q": "외국인 없이 기관이 끌어올린 반등, 5,300선 넘어 이어질까",
+  "due": "2026-12-24",
+  "criteria": [
+   "12/24 코스피 종가 ≥ 5,290.34",
+   "12/22~24 기관 코스피 순매수 사흘 모두",
+   "12/24 현대차 종가 ≥ 31만4,000원"
+  ],
+  "rule": "둘 이상 충족이면 '이어진다'"
+ },
+ "quiz": "순환매",
+ "render_check": "check_render.js PASS 1280·390px",
+ "unverified": [
+  "필라델피아 반도체지수 마감",
+  "SK하이닉스 ADR",
+  "VIX 마감",
+  "코스피200 야간선물",
+  "거래량(주)",
+  "기관 세부"
+ ],
+ "webfetch_note": "언론사·야후 도메인 WebFetch 차단, WebSearch 결과로 교차 확인. 미국 지수는 마감 직후 보도라 확정치와 다를 수 있음",
+ "prices_csv_note": "2026-12-21 행 spx는 마감 직후 보도값, soxx는 시트 갱신 전이라 공란"
+}
