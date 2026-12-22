@@ -108,7 +108,7 @@ dialog.tdlg::backdrop{background:rgba(0,0,0,.45)}
 .lead5 div b{display:block;font-size:14px}
 .lead5 div i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
 .lead5 div.now{outline:2px solid var(--ink)}
-.lead5 div small{display:block;margin-top:3px;font-size:11px;color:var(--sub);font-variant-numeric:tabular-nums}
+.vol5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:6px;align-items:end}.vol5 div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:64px;font-size:12px;font-variant-numeric:tabular-nums}.vol5 i{display:block;width:60%;min-height:2px;border-radius:3px 3px 0 0;background:var(--sub);opacity:.45}.vol5 div.now i{background:var(--ink);opacity:1}.vol5 b{font-size:12px;margin-top:3px}.vol5h{display:flex;justify-content:space-between;margin-top:10px;font-size:12px;color:var(--sub)}
 .thermo{margin-top:10px}
 .tbar{position:relative;height:16px;border-radius:99px;background:linear-gradient(90deg,var(--dn),#9a9a9a 50%,var(--up))}
 .tbar i{position:absolute;top:-6px;width:6px;height:28px;border-radius:3px;background:var(--bg);box-shadow:0 0 0 2px var(--ink)}
@@ -371,14 +371,24 @@ body[data-hz=long] .acct [data-hzt=short],body[data-hz=short] .acct [data-hzt=lo
 
 <h3 style="margin-top:18px">최근 5거래일, 그날 가장 센 힘</h3>
 <div class="lead5">
-<div><span class="tag">12/16</span><b class="up">+0.59%</b><i style="background:var(--a1)"></i>미국 시장<small>2.36억주</small></div>
-<div><span class="tag">12/17</span><b class="up">+2.26%</b><i style="background:var(--a3)"></i>미국 반도체<small>1.90억주</small></div>
-<div><span class="tag">12/18</span><b class="dn">−0.06%</b><i style="background:var(--a5)"></i>국내 몫<small>2.14억주</small></div>
-<div><span class="tag">12/21</span><b class="up">+2.72%</b><i style="background:var(--a5)"></i>국내 몫<small>1.93억주</small></div>
-<div class="now"><span class="tag">12/22</span><b class="dn">−2.21%</b><i style="background:var(--a5)"></i>국내 몫<small>1.59억주</small></div>
+<div><span class="tag">12/16</span><b class="up">+0.59%</b><i style="background:var(--a1)"></i>미국 시장</div>
+<div><span class="tag">12/17</span><b class="up">+2.26%</b><i style="background:var(--a3)"></i>미국 반도체</div>
+<div><span class="tag">12/18</span><b class="dn">−0.06%</b><i style="background:var(--a5)"></i>국내 몫</div>
+<div><span class="tag">12/21</span><b class="up">+2.72%</b><i style="background:var(--a5)"></i>국내 몫</div>
+<div class="now"><span class="tag">12/22</span><b class="dn">−2.21%</b><i style="background:var(--a5)"></i>국내 몫</div>
 </div>
+<!--vol5-->
+<div class="vol5h"><span>코스피 거래량 흐름</span><span>12/22 전일 대비 −18%</span></div>
+<div class="vol5" role="img" aria-label="최근 5거래일 코스피 거래량 12/16 2.36억주, 12/17 1.90억주, 12/18 2.14억주, 12/21 1.93억주, 12/22 1.59억주">
+<div><i style="height:48px"></i><b>2.36억</b></div>
+<div><i style="height:39px"></i><b>1.90억</b></div>
+<div><i style="height:44px"></i><b>2.14억</b></div>
+<div><i style="height:39px"></i><b>1.93억</b></div>
+<div class="now"><i style="height:32px"></i><b>1.59억</b></div>
+</div>
+<!--/vol5-->
 <p class="tag" style="margin:6px 0 0">국내 몫은 12/18 −3.70%p, 12/21 +2.63%p, 12/22 −1.92%p로 사흘째 방향을 바꿨습니다. 국내 뉴스와 장중 미국 소식에 크게 흔들리는 장입니다.</p>
-<p class="tag" style="margin:4px 0 0">칸 아래 숫자는 그날 코스피 거래량(한국거래소 마감 집계 보도 기준, 12/16·12/21·12/22는 단일 출처). 2.2% 내린 12/22 거래량은 1.59억주로 5거래일 중 가장 적어, 큰 하락이 거래 급증을 동반하지는 않았습니다. 다음 금융 일자별 시세는 집계 범위가 달라 6~12% 크게 나옵니다.</p>
+<p class="tag" style="margin:4px 0 0">막대는 그날 코스피 거래량(한국거래소 마감 집계 보도 기준, 12/16·12/21·12/22는 단일 출처). 2.2% 내린 12/22 거래량은 1.59억주로 5거래일 중 가장 적어, 큰 하락이 거래 급증을 동반하지는 않았습니다. 다음 금융 일자별 시세는 집계 범위가 달라 6~12% 크게 나옵니다.</p>
 </div>
 <div>
 <h3>심리·수급 온도계 <span class="tag">가설 지표</span></h3>
