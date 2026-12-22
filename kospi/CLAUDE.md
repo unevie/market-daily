@@ -17,6 +17,7 @@
   - SOXX 당일 값이 없으면 필라델피아 반도체지수 등락률을 `--sox-*`로 넣고 지면에 '추정' 표시.
 - 유튜브 최신 영상: `python3 kospi/scripts/youtube_latest.py --since <발행일-3일> --per 0 --save` (채널 RSS, 키 불필요)
   → `python3 kospi/scripts/youtube_embed.py --date YYYY-MM-DD` 로 지면 채널별 3일 목록(const YT) 갱신
+- 거래량 막대: volume.csv 갱신 뒤 `python3 kospi/scripts/volume_trend.py` (5거래일 칸 아래 div.vol5)
 - 렌더 검사: `node shared/scripts/check_render.js kospi/site/index.html`
 
 ## 산출물
