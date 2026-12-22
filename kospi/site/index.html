@@ -108,6 +108,7 @@ dialog.tdlg::backdrop{background:rgba(0,0,0,.45)}
 .lead5 div b{display:block;font-size:14px}
 .lead5 div i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
 .lead5 div.now{outline:2px solid var(--ink)}
+.lead5 div small{display:block;margin-top:3px;font-size:11px;color:var(--sub);font-variant-numeric:tabular-nums}
 .thermo{margin-top:10px}
 .tbar{position:relative;height:16px;border-radius:99px;background:linear-gradient(90deg,var(--dn),#9a9a9a 50%,var(--up))}
 .tbar i{position:absolute;top:-6px;width:6px;height:28px;border-radius:3px;background:var(--bg);box-shadow:0 0 0 2px var(--ink)}
@@ -370,13 +371,14 @@ body[data-hz=long] .acct [data-hzt=short],body[data-hz=short] .acct [data-hzt=lo
 
 <h3 style="margin-top:18px">최근 5거래일, 그날 가장 센 힘</h3>
 <div class="lead5">
-<div><span class="tag">12/15</span><b class="dn">−2.36%</b><i style="background:var(--a1)"></i>미국 시장</div>
-<div><span class="tag">12/16</span><b class="up">+0.59%</b><i style="background:var(--a1)"></i>미국 시장</div>
-<div><span class="tag">12/17</span><b class="up">+2.26%</b><i style="background:var(--a3)"></i>미국 반도체</div>
-<div><span class="tag">12/18</span><b class="dn">−0.06%</b><i style="background:var(--a5)"></i>국내 몫</div>
-<div class="now"><span class="tag">12/21</span><b class="up">+2.72%</b><i style="background:var(--a5)"></i>국내 몫</div>
+<div><span class="tag">12/15</span><b class="dn">−2.36%</b><i style="background:var(--a1)"></i>미국 시장<small>2.21억주</small></div>
+<div><span class="tag">12/16</span><b class="up">+0.59%</b><i style="background:var(--a1)"></i>미국 시장<small>2.36억주</small></div>
+<div><span class="tag">12/17</span><b class="up">+2.26%</b><i style="background:var(--a3)"></i>미국 반도체<small>1.90억주</small></div>
+<div><span class="tag">12/18</span><b class="dn">−0.06%</b><i style="background:var(--a5)"></i>국내 몫<small>2.14억주</small></div>
+<div class="now"><span class="tag">12/21</span><b class="up">+2.72%</b><i style="background:var(--a5)"></i>국내 몫<small>1.93억주</small></div>
 </div>
 <p class="tag" style="margin:6px 0 0">국내 몫은 12/17 −0.38%p, 12/18 −3.70%p로 이틀 마이너스였다가 12/21 +2.63%p로 돌아섰습니다. 금요일에 덜 오른 만큼을 월요일에 되찾은 모양입니다.</p>
+<p class="tag" style="margin:4px 0 0">칸 아래 숫자는 그날 코스피 거래량(한국거래소 마감 집계 보도 기준, 12/16·12/21은 단일 출처). 2.7% 오른 12/21 거래량은 1.93억주로 금요일보다 적어, 큰 상승이 많은 거래를 동반하지는 않았습니다. 다음 금융 일자별 시세는 집계 범위가 달라 6~12% 크게 나옵니다.</p>
 </div>
 <div>
 <h3>심리·수급 온도계 <span class="tag">가설 지표</span></h3>
@@ -417,9 +419,9 @@ body[data-hz=long] .acct [data-hzt=short],body[data-hz=short] .acct [data-hzt=lo
 <div class="sec"><h2>수급 레이더</h2><b>외국인은 12일째 팔았고, 기관이 1조3천억원 가까이 받았다</b></div>
 <div class="vol" aria-label="거래 열기">
 <div><span>코스피 거래대금</span><b>14조5,245억</b><small class="dn">전일 대비 −7%</small></div>
-<div><span>코스피 거래량</span><b class="muted">미확인</b><small>두 곳 확인 전</small></div>
+<div><span>코스피 거래량</span><b>1억9,347만주</b><small class="dn">전일 대비 −10% · 단일 출처</small></div>
 <div><span>코스닥 거래대금</span><b>8조6,907억</b><small class="up">전일 대비 +13%</small></div>
-<div><span>코스닥 거래량</span><b class="muted">미확인</b><small>두 곳 확인 전</small></div>
+<div><span>코스닥 거래량</span><b>5억9,701만주</b><small class="up">전일 대비 +22% · 단일 출처</small></div>
 </div>
 <p class="tag" style="margin:-6px 0 14px">코스피 거래대금은 금요일보다 7% 줄었는데 지수는 2.7% 올랐습니다: 얇은 거래 속 움직임입니다. 코스닥은 거래대금이 13% 늘며 올라 참여가 붙었습니다. 거래 기록이 6거래일뿐이라 20일 평균 대신 전일 대비로 적었습니다. 다른 집계: 14조5,250억·8조6,910억.</p>
 <div class="two">
