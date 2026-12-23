@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>코스피 데일리 마감판</title>
+<meta content="개인투자자용 코스피 아침 브리핑 신문 페이지. 시장 날씨, 시장을 움직인 힘(미국 시장·미국 반도체·국내 몫 분해와 심리·수급 온도계), 수급, 종목, 찬반 쟁점, 유튜브 관점, 일정과 채점, 용어 카드를 싣고, 각 섹션의 내 계좌 문장은 장기 보유와 단기 매매로 바꿔 볼 수 있다. 증시 시황, 마감 브리핑, 투자 뉴스레터와 비슷하다." name="claude:search"/>
+<link href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css" rel="stylesheet"/>
+<style>
+/* VOICE work: 석간 증권면을 아침에 배달. 사실은 한 벌로, 관점이 갈리는 계좌 문장만 스위치로
+   PICTURE 코스피 하루 경로(전일종가→시가→고가→저가→종가)와 기준선
+   COLOUR 흰 바탕, 먹색, 하락 파랑 #1d4ed8, 상승 빨강 #d92d20, 돌색 패널
+   TYPE Pretendard 800 + Pretendard */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#141414,#ececec);--sub:light-dark(#5b5b5b,#a8a8a8);--panel:light-dark(#f2f0ec,#1d1c1a);--panel2:light-dark(#e6e3dd,#26241f);--line:light-dark(#d9d6d0,#34322f);--dn:light-dark(#1d4ed8,#6b93ff);--up:light-dark(#d92d20,#ff7a6e);--warn:light-dark(#b45309,#f5a524)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+.band{padding:clamp(22px,3.6vw,44px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{line-height:1.12;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(22px,2.6vw,28px);font-weight:800}
+h3{font-size:17px;font-weight:700}
+.dn{color:var(--dn)}.up{color:var(--up)}.muted{color:var(--sub)}.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{font-size:13px;color:var(--sub)}
+.scroll{overflow-x:auto}
+button{font:inherit;color:inherit}
+a{color:var(--dn)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.bar-top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar-top .in{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:8px max(5vw,16px)}
+.bar-top strong{font-weight:800;white-space:nowrap}
+.jump{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.jump button{flex:none;border:0;background:none;font-size:14px;font-weight:600;color:var(--sub);padding:8px 9px;border-radius:6px;cursor:pointer}
+.jump button.on{color:var(--ink);background:var(--panel)}
+.jump button:focus-visible{outline:3px solid var(--dn);outline-offset:2px}
+.prog{position:absolute;left:0;bottom:-1px;height:2px;background:var(--dn);width:0}
+@media(max-width:900px){.jump{display:none}}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,3vw,40px);align-items:stretch}
+.hero h1{font-size:clamp(30px,4.2vw,46px);font-weight:800}
+.meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:14px;color:var(--sub);margin-bottom:16px}
+.lede{font-size:17px;margin:14px 0 20px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.kpi{padding:12px 10px 12px 0}
+.kpi+.kpi{border-left:1px solid var(--line);padding-left:12px}
+.kpi span{display:block;font-size:13px;color:var(--sub)}
+.kpi b{display:block;font-size:clamp(19px,2.5vw,28px);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi i{font-style:normal;font-size:14px;font-weight:600}
+.q{margin-top:18px;padding:14px 16px;border-left:4px solid var(--ink);background:var(--panel)}
+.q span{font-size:13px;color:var(--sub);display:block}
+.q b{font-size:18px}
+.q details{margin-top:8px;font-size:15px}
+.q summary{cursor:pointer;color:var(--dn);font-weight:600;min-height:32px}
+.chartbox{display:flex;flex-direction:column;background:var(--panel);border-radius:10px;padding:16px}
+.fig{position:relative;flex:1;min-height:300px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px "Pretendard Variable",Pretendard,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.cb-h{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.more{flex:none;border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:4px 12px;min-height:32px;font-size:13px;font-weight:700;cursor:pointer}
+.more::after{content:" ↗"}
+.fig.tap{cursor:zoom-in;border-radius:8px}
+.fig.tap:hover{background:color-mix(in srgb,var(--bg) 40%,transparent)}
+.fig.tap:focus-visible,.more:focus-visible{outline:3px solid var(--dn);outline-offset:2px}
+.night2{margin-top:12px;background:var(--bg);border-radius:8px;padding:12px 14px}
+.n2h{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;margin-bottom:8px}
+.n2h span{font-size:14px;color:var(--sub)}
+.n2g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.n2g div{border-top:1px solid var(--line);padding-top:6px}
+.n2g span{display:block;font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.n2g b{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
+dialog.tdlg{border:0;border-radius:14px;padding:0;width:min(960px,94vw);max-height:92vh;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog.tdlg::backdrop{background:rgba(0,0,0,.45)}
+.td-in{padding:18px 20px 16px}
+.td-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.td-top h3{font-size:20px}
+.td-x{border:0;background:var(--panel);border-radius:8px;min-width:40px;min-height:40px;font-size:20px;cursor:pointer}
+.td-bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin:12px 0 6px}
+.rng{display:flex;gap:3px;background:var(--panel2);padding:3px;border-radius:8px}
+.rng button{border:0;background:transparent;min-height:34px;padding:0 11px;border-radius:6px;font-weight:700;font-size:14px;color:var(--sub);cursor:pointer}
+.rng button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--sub)}
+.lg i{display:inline-block;width:16px;height:3px;border-radius:2px;vertical-align:middle;margin-right:4px}
+.tfig{position:relative;height:min(52vh,420px)}
+.tfig svg{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.tfig svg text{stroke:var(--bg)}
+.td-sum{margin:10px 0 0;font-size:15px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.kpi{padding-right:6px}.kpi+.kpi{padding-left:8px}}
+/* 시장을 움직인 힘 */
+.fx{--a1:light-dark(#0f766e,#2dd4bf);--a3:light-dark(#7c3aed,#a78bfa);--a5:light-dark(#8a8a8a,#8a8a8a)}
+.dec{display:grid;gap:8px}
+.dec .r{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4.6em;gap:10px;align-items:center;font-size:15px}
+.dec .r .nm{display:flex;gap:7px;align-items:center;line-height:1.25}
+.dec .r .nm i{flex:none;width:10px;height:10px;border-radius:2px}
+.dec .r .nm small{display:block;font-size:11px;color:var(--sub)}
+.dec .trk{position:relative;height:22px;background:var(--panel);border-radius:3px}
+.dec .trk::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1.5px;background:var(--ink)}
+.dec .trk b{position:absolute;top:3px;bottom:3px;border-radius:2px}
+.dec .v{text-align:right;font-weight:700}
+.dec .r.tot{border-top:1px solid var(--line);padding-top:8px;font-weight:800}
+.dec .ax{display:flex;justify-content:space-between;font-size:12px;color:var(--sub);margin:-2px calc(4.6em + 10px) 0 calc(9.5em + 10px)}
+.cond{display:inline-block;margin-top:10px;font-size:13px;font-weight:800;padding:2px 10px;border-radius:99px;background:var(--ink);color:var(--bg)}
+.today{margin-top:16px;border:2px solid var(--ink);border-radius:10px;padding:12px 14px}
+.today b.big{font-size:26px;font-weight:800}
+.today p{margin:4px 0 0;font-size:14px}
+.lead5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:10px}
+.lead5 div{background:var(--panel);border-radius:6px;padding:8px;text-align:center;font-size:13px}
+.lead5 div b{display:block;font-size:14px}
+.lead5 div i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.lead5 div.now{outline:2px solid var(--ink)}
+.vol5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:6px;align-items:end}.vol5 div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:64px;font-size:12px;font-variant-numeric:tabular-nums}.vol5 i{display:block;width:60%;min-height:2px;border-radius:3px 3px 0 0;background:var(--sub);opacity:.45}.vol5 div.now i{background:var(--ink);opacity:1}.vol5 b{font-size:12px;margin-top:3px}.vol5h{display:flex;justify-content:space-between;margin-top:10px;font-size:12px;color:var(--sub)}
+.thermo{margin-top:10px}
+.tbar{position:relative;height:16px;border-radius:99px;background:linear-gradient(90deg,var(--dn),#9a9a9a 50%,var(--up))}
+.tbar i{position:absolute;top:-6px;width:6px;height:28px;border-radius:3px;background:var(--bg);box-shadow:0 0 0 2px var(--ink)}
+.tlab{display:flex;justify-content:space-between;font-size:12px;color:var(--sub);margin-top:6px}
+.sig{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.sig li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;background:var(--panel);border-radius:8px;padding:10px 12px;font-size:14px}
+.sig .s{flex:none;font-size:12px;font-weight:800;padding:1px 8px;border-radius:99px;color:#fff!important;white-space:nowrap}
+.s.on{background:var(--dn)}.s.off{background:#8a8a8a}
+.sig b{display:block;font-size:15px}
+.trend{margin-top:18px;background:var(--panel);border-radius:8px;padding:14px}
+.trend .line{position:relative;height:66px;margin:8px 6px 0}
+.trend .line::before{content:"";position:absolute;left:0;right:0;top:28px;height:2px;background:var(--line)}
+.trend .mk{position:absolute;top:21px;transform:translateX(-50%);text-align:center;font-size:12px;white-space:nowrap}
+.trend .mk i{display:block;width:16px;height:16px;border-radius:50%;margin:0 auto 4px;background:var(--bg);border:2.5px solid var(--sub)}
+.trend .mk.c i{background:var(--ink);border-color:var(--ink)}
+.trend .mk.c{font-weight:800;top:2px}.trend .mk.c i{margin:3px auto 0}
+.fx .note{font-size:13px;color:var(--sub);margin-top:12px}
+.fx .src{display:inline-block;margin-top:10px;font-size:14px;font-weight:700}
+@media(max-width:520px){.dec .r{grid-template-columns:7.6em minmax(0,1fr) 4.4em}.dec .ax{margin-left:calc(7.6em + 10px);margin-right:calc(4.4em + 10px)}.lead5 div{padding:6px 2px;font-size:12px}}
+.sec{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;border-top:2px solid var(--ink);padding-top:12px;margin-bottom:18px}
+.sec b{font-size:15px;color:var(--sub);font-weight:600}
+.acc5{margin-top:14px;background:var(--panel);border-radius:8px;padding:10px 12px}
+.a5h{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline;font-size:14px}
+.a5h span{color:var(--sub)}
+.a5b{position:relative;height:22px;margin-top:8px;background:color-mix(in srgb,var(--dn) 22%,var(--bg));border-radius:4px;overflow:hidden}
+.a5b i{position:absolute;left:0;top:0;bottom:0;background:var(--up)}
+.a5b span{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:13px;font-weight:800;color:#fff}
+.deep{margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
+.deep .vh{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-bottom:12px}
+.dd{margin:10px 0 0;font-size:14px;background:var(--panel);border-radius:6px;padding:8px 12px}
+.acct{margin-top:16px;padding:12px 14px;background:var(--panel);border-radius:6px}
+.acct-h{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.acct-h b{color:var(--dn);font-weight:700}
+.hz{display:flex;gap:3px;background:var(--panel2);padding:3px;border-radius:8px}
+.hz button{border:0;background:transparent;min-height:32px;padding:0 12px;border-radius:6px;font-weight:700;font-size:14px;color:var(--sub);cursor:pointer}
+.hz button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.hz button:focus-visible{outline:3px solid var(--dn);outline-offset:2px}
+.acct p{margin:0;font-weight:600}
+.acct .ah{font-size:16px;font-weight:800;line-height:1.5}
+.aif{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.aif li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;font-size:14px;line-height:1.5}
+.aif i{font-style:normal;font-size:12px;line-height:1.9}.aif i.up{color:var(--up)}.aif i.dn{color:var(--dn)}
+.aif b{margin-right:6px}
+body[data-hz=long] .acct [data-hzt=short],body[data-hz=short] .acct [data-hzt=long]{display:none}
+.wx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 16px;margin-top:4px}
+.wx .light span:last-child{font-size:13px;line-height:1.45}
+.nvl{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:4px;font-size:14px}
+.nvl b{display:inline-block;font-size:12px;color:var(--warn);border:1px solid currentColor;border-radius:4px;padding:0 5px;margin-right:6px}
+@media(max-width:860px){.wx{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.wx .light{gap:10px;padding:10px 12px;align-items:start}.wx .lamp{flex-direction:column;gap:3px;padding:5px 4px}.wx .lamp i{width:9px;height:9px}
+@media(max-width:520px){.wx{grid-template-columns:minmax(0,1fr);gap:8px}}
+.vol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 14px}
+.vol div{background:var(--panel);border-radius:8px;padding:8px 10px}
+.vol span{display:block;font-size:12px;color:var(--sub)}.vol b{font-size:17px;font-variant-numeric:tabular-nums}.vol small{display:block;font-size:12px}
+@media(max-width:520px){.vol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+.lights{display:grid;gap:10px;margin-top:12px}
+.light{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;background:var(--panel);border-radius:8px;padding:10px 14px}
+.lamp{display:flex;gap:5px;background:#1b1b1b;padding:5px 7px;border-radius:99px}
+.lamp i{width:12px;height:12px;border-radius:50%;background:#3a3a3a}
+.lamp i.r{background:#ff4b3e;box-shadow:0 0 6px #ff4b3e}
+.lamp i.y{background:#ffb31a;box-shadow:0 0 6px #ffb31a}
+.lamp i.g{background:#2fd27a;box-shadow:0 0 6px #2fd27a}
+.light b{display:block;font-size:15px}
+.light span{font-size:14px;color:var(--sub)}
+.nv{background:var(--panel);border-radius:8px;padding:12px 14px;font-size:15px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th{text-align:left;font-weight:600;color:var(--sub);font-size:13px;border-bottom:1px solid var(--ink);padding:8px 6px}
+.tbl td{border-bottom:1px solid var(--line);padding:10px 6px;vertical-align:top}
+.tbl td.n,.tbl th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cards3{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:14px;margin-top:18px}
+.card{background:var(--panel);border-radius:10px;padding:14px 16px}
+.card b.big{display:block;font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}
+.card p{margin:6px 0 0;font-size:15px}
+.voices{margin-top:22px}
+.vh{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-bottom:12px}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px}
+.vc{position:relative;background:var(--panel);border-radius:12px;padding:14px 16px;border-top:4px solid var(--line)}
+.vc.dn-b{border-top-color:var(--dn)}.vc.up-b{border-top-color:var(--up)}
+.who2{display:flex;align-items:center;gap:8px}
+.who2 b{font-size:16px}.who2 em{font-style:normal;font-weight:700;margin-left:auto;font-size:15px}
+.av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);font-weight:800;font-size:14px;flex:none}
+.vc p{margin:10px 0 8px;font-size:16px;line-height:1.55}
+.vt{margin-top:10px}
+.vt>span{display:inline-block;font-size:12px;font-weight:800;padding:1px 8px;border-radius:99px;background:var(--bg);color:var(--sub)}
+.vt.nx>span{background:var(--ink);color:var(--bg)}
+.vt p{margin:4px 0 0!important;font-size:15px!important}
+.ev2{font-size:13px;color:var(--sub)}
+.yt9{margin-top:16px;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.yt9 .vh{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-bottom:10px}
+.ybar{display:flex;height:26px;border-radius:6px;overflow:hidden;font-size:13px;font-weight:700;color:#fff}
+.ybar i{color:#fff!important;font-style:normal;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.ybar i.dn{background:var(--dn)}.ybar i.up{background:var(--up)}.ybar i.mu{background:#8a8a8a}
+.ysum{margin:10px 0 12px;font-size:15px}
+.ygrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.yc{background:var(--panel);border-radius:8px;padding:10px 12px;border:1px solid transparent;min-width:0}
+.yc:hover{border-color:var(--line)}
+.yh{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:center}
+.yh .st{flex:none;display:inline-block;font-size:12px;line-height:1.5;padding:0 8px;border-radius:99px;color:#fff!important}
+.st.dn{background:var(--dn)}.st.up{background:var(--up)}.st.mu{background:#8a8a8a}
+.ch{font:inherit;font-weight:800;font-size:14px;color:inherit;background:none;border:0;padding:2px 0;cursor:pointer;text-align:left;text-decoration:underline dotted;text-underline-offset:3px}
+.ch:focus-visible,.yt:focus-visible,.yl a:focus-visible{outline:3px solid var(--dn);outline-offset:2px;border-radius:3px}
+.cv{font-style:normal;font-weight:400;font-size:12px;color:var(--sub);margin-left:5px;white-space:nowrap}
+.yt{display:block;margin:6px 0 2px;font-weight:700;font-size:14px;line-height:1.4;color:var(--dn);text-decoration:none}
+.yt:hover{text-decoration:underline}
+.yl{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+.yl ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.yl li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;font-size:13px;line-height:1.45}
+.yl time{color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
+.yl a{color:var(--dn);overflow-wrap:anywhere}
+.yl .sh{font-size:11px;color:var(--sub);border:1px solid var(--line);border-radius:4px;padding:0 4px;margin-left:4px}
+.yl p{margin:6px 0 0;font-size:12px;color:var(--sub)}
+.ys{margin:0;font-size:13px;color:var(--sub);line-height:1.5}
+@media(max-width:860px){.ygrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.ygrid{grid-template-columns:minmax(0,1fr)}}
+.stocks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.stk{background:var(--panel);border-radius:12px;padding:16px}
+.stk .px{font-size:22px;font-weight:800;margin-top:4px}
+.stk p{margin:8px 0 0;font-size:15px}
+.obs{display:inline-block;font-size:13px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--bg);margin-top:10px}
+.pv{display:grid;grid-template-columns:repeat(auto-fit,minmax(18em,1fr));gap:16px;margin-top:20px}
+.box{background:var(--panel);border-radius:10px;padding:14px 16px;font-size:15px}
+.box ul{margin:8px 0 0;padding-left:18px}
+.box li{margin:4px 0}
+.dis{margin-top:16px;display:grid;grid-template-columns:8em minmax(0,1fr);gap:4px 14px;font-size:15px;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+@media(max-width:760px){.stocks{grid-template-columns:minmax(0,1fr)}.dis{grid-template-columns:minmax(0,1fr)}}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.vs>div{padding:16px 18px}
+.vs>div+div{border-left:1px solid var(--line)}
+.vs h3{font-size:18px}
+.vs ul{margin:10px 0 0;padding-left:18px;font-size:15px}
+.vs li{margin:6px 0}
+.quote{margin-top:16px;display:grid;gap:8px;font-size:15px}
+.quote p{margin:0;padding-left:12px;border-left:2px solid var(--line)}
+@media(max-width:760px){.vs{grid-template-columns:minmax(0,1fr)}.vs>div+div{border-left:0;border-top:1px solid var(--line)}}
+.flip{perspective:1000px;min-height:220px;cursor:pointer}
+.flip-in{position:relative;height:100%;min-height:220px;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.flip.on .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;padding:18px;display:flex;flex-direction:column;justify-content:center}
+.face.f{background:var(--dn);color:#fff}
+.face.f b{font-size:clamp(20px,2.4vw,26px);line-height:1.25}
+.face.b{background:var(--panel);transform:rotateY(180deg);font-size:15px}
+.face.b p{margin:8px 0 0}
+.flip:focus-visible{outline:3px solid var(--dn);outline-offset:3px;border-radius:12px}
+.tl{position:relative;margin-top:10px;padding-left:18px;border-left:2px solid var(--line);display:grid;gap:14px}
+.tl .ev{position:relative;display:block}
+.tl .ev::before{content:"";position:absolute;left:-25px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--sub)}
+.tl .ev.key::before{background:var(--dn);border-color:var(--dn)}
+.tl .d{display:inline-block;font-weight:800;font-size:14px}
+.tl .ev.key .d::after{content:"분수령";margin-left:6px;font-size:11px;font-weight:800;padding:1px 6px;border-radius:99px;background:var(--dn);color:#fff;vertical-align:1px}
+.tl .t{margin:2px 0 0;font-size:15px;font-weight:600;line-height:1.45}
+.tl .w{margin:2px 0 0;font-size:14px;color:var(--sub)}
+.sb{margin-top:26px;padding-top:16px;border-top:1px solid var(--line)}
+.sbt{margin-top:10px;display:grid;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.sbr{display:grid;grid-template-columns:minmax(0,1.4fr) 8.5em 7.5em minmax(0,1.6fr);gap:10px;align-items:center;padding:10px 14px;border-top:1px solid var(--line);font-size:15px}
+.sbr:first-child{border-top:0}
+.sbr.hd{background:var(--panel);font-size:13px;font-weight:700;color:var(--sub)}
+.sbr.new{background:color-mix(in srgb,var(--panel) 60%,var(--bg))}
+.sbr small{display:block;font-size:12px;color:var(--sub);font-weight:400}
+.pill{font-style:normal;font-size:13px;font-weight:800;padding:2px 9px;border-radius:99px;color:#fff!important;display:inline-block}
+.pill.dn{background:var(--dn)}.pill.up{background:var(--up)}.pill.mu{background:#8a8a8a}
+.dots{display:flex;align-items:center;gap:4px}
+.dots i{width:12px;height:12px;border-radius:50%;border:2px solid var(--sub)}
+.dots i.y{background:var(--ink);border-color:var(--ink)}
+.dots i.w{border-style:dashed}
+.dots small{display:inline!important;margin-left:4px}
+.sbk{margin:12px 0 0;background:var(--ink);color:var(--bg);border-radius:8px;padding:12px 14px;font-size:15px}
+.sbd{margin-top:10px;font-size:14px;color:var(--sub)}
+.sbd summary{cursor:pointer;font-weight:700}
+.sbd ol{margin:8px 0 0;padding-left:20px;display:grid;gap:6px}
+@media(max-width:720px){.sbr{grid-template-columns:minmax(0,1fr) auto;row-gap:6px}.sbr.hd{display:none}.sbr span:nth-child(3){grid-column:2}.sbr span:nth-child(4){grid-column:1/-1;font-size:14px;color:var(--sub)}}
+.foot{border-top:1px solid var(--line);font-size:13px;color:var(--sub)}
+.foot p{margin:0 0 8px}
+</style>
+</head>
+<body data-hz="long">
+<header class="bar-top">
+<div class="in"><strong>코스피 데일리</strong>
+<nav aria-label="섹션" class="jump" id="jump"><button data-t="top">한 장</button><button data-t="weather">시장 날씨</button><button data-t="force">움직인 힘</button><button data-t="flow-sec">수급</button><button data-t="stocks">종목</button><button data-t="debate">쟁점</button><button data-t="cal">일정·채점</button></nav>
+</div><i class="prog" id="prog"></i>
+</header>
+
+<section class="band" id="top">
+<div class="wrap">
+<div class="meta"><span><b style="color:var(--ink)">아침판</b> · 2026년 12월 24일(목) 발행 · 직전 거래일(수 12/23) 국내 마감과 밤사이 미국(12/23 현지) 마감 기준</span><span>개장 전 발행 · 미국 지수는 마감 직후 보도 기준</span></div>
+<div class="hero">
+<div>
+<h1>미래대응기금 첫날 기관 1조 매수, 외국인 14일 만에 순매수… 코스피 <span class="up">+0.97%</span> 5,223</h1>
+<p class="lede">수요일 코스피는 <b>5,223.44(+0.97%)</b>로 마감해 하루 만에 5,200선을 되찾았습니다. 정부가 이날부터 미래대응기금 여유자금의 위탁 운용을 시작하자 기관이 <b>1조254억원</b>을 순매수했고, 외국인도 <b>2,160억원</b>을 사 13거래일 연속 매도를 멈췄습니다(최종 집계 보도 기준, 잠정 집계는 소폭 순매수·순매도로 엇갈림). 개인은 1조2,432억원을 팔았습니다. 장중 5,312.77까지 올랐다가 오름폭을 줄였습니다. 밤사이 뉴욕에서는 근원 PCE가 3.4%로 3년 만에 가장 높았지만 반도체주가 반등해 <b>S&amp;P500이 0.82%</b>, 나스닥이 1.14% 올랐습니다.</p>
+
+<div class="kpis"><div class="kpi"><span>코스피</span><b>5,223.44</b><i class="up num">+0.97%</i></div><div class="kpi"><span>원/달러</span><b>1,338.9원</b><i class="dn num">−0.4원</i></div><div class="kpi"><span>외국인 순매수</span><b class="up">+2,160억</b><i class="muted">14거래일 만에 순매수</i></div></div>
+
+<div class="q"><span>오늘의 질문</span><b>'미래대응기금'이 뭐길래 기관이 하루에 1조원을 샀을까?</b>
+<details id="qa"><summary>짧은 답 보기</summary>정부가 쓰고 남은 돈(올해 초과 세수 가운데 39조4,000억원이 연말까지 들어올 예정이라는 보도)을 묵혀 두지 않고 운용사에 맡겨 굴리는 기금입니다. 23일부터 위탁 운용이 시작됐고, 연구원들은 이 돈이 투신·사모펀드 같은 기관 창구로 들어온 것을 이날 기관 매수의 배경으로 봤습니다. 연기금은 오히려 순매도였다는 보도도 있어, 기관 매수가 '기금 첫날 효과'인지 꾸준히 이어질 흐름인지는 연휴 뒤 며칠을 더 봐야 합니다. 그래서 오늘 새 쟁점으로 올렸습니다.</details>
+</div>
+
+</div>
+<div class="chartbox">
+<div class="cb-h"><h3>수요일(12/23) 코스피, 장중 이렇게 움직였다</h3><button type="button" class="more" id="openTrend">추세 보기</button></div>
+<p class="tag" style="margin:4px 0 0">출발 → 최고 → 최저 → 마감. 오전에 5,300선을 넘었다가 오후에 오름폭을 줄이고 막판 매수로 5,220선에 마감했다는 보도 기준이며, 저가 시각은 확인하지 못해 순서는 추정입니다. 그래프를 누르면 최근 2년 추세 차트가 열립니다.</p>
+<div class="fig tap" id="figTap" role="button" tabindex="0" aria-label="최근 추세 차트 열기"><svg aria-label="전일 종가 5173.41, 시가 5200.64, 고가 5312.77, 저가 5177.49, 종가 5223.44. 기준선 5200과 오늘 해외 예상 약 5249" id="ladder" role="img"></svg></div>
+<div class="night2">
+<div class="n2h"><b>밤사이 미국</b><span>뜨거운 물가에도 반도체가 반등, 3대 지수 상승</span></div>
+<div class="n2g">
+<div><span>다우</span><b class="up">+0.65%</b></div>
+<div><span>S&amp;P500</span><b class="up">+0.82%</b></div>
+<div><span>나스닥</span><b class="up">+1.14%</b></div>
+<div><span>필라델피아 반도체</span><b class="up">+0.8% 안팎</b></div>
+<div><span>엔비디아</span><b class="up">약 +3%</b></div>
+<div><span>근원 PCE(전년비)</span><b>3.4%</b></div>
+</div>
+<p class="tag" style="margin:8px 0 0">12/23 현지 마감 직후 보도 기준. 다우 50,106.5, S&amp;P500 7,378.44(+60.37), 나스닥 25,029.0(+282.98)(블록미디어 마감 보도, 이코노미블록은 다우 +0.62%·S&amp;P +0.74%·나스닥 +1.01%로 보도). 필라델피아 반도체지수 마감은 확인하지 못했고, 오후 3시 기준 +0.84%(미디어펜) 장중 보도로 대신했습니다(추정). 엔비디아는 '3% 올랐다'는 보도 기준입니다. 11월 PCE는 전년 대비 3.8%(예상 3.7%), 근원 3.4%로 10월(3.3%)보다 높아졌고, 3분기 GDP 확정치는 연율 4.3%로 잠정치와 같았습니다. 트럼프 대통령은 반도체 수출통제법이 "대규모 무역전쟁"을 부를 수 있다고 했지만 거부권 행사 여부는 밝히지 않았습니다(WSJ 보도 인용, 파이낸셜뉴스·이투데이). 전날(12/22) 필라델피아 반도체지수 종가는 9,662.64(−4.57%, 뉴스1·나스닥 지수 페이지)로, 지난 판의 9,550.37(−5.68%, 단일 출처)을 바로잡습니다. SK하이닉스 ADR·VIX·코스피200 야간선물·EWY는 확인하지 못했습니다.</p>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<section class="band" id="weather" style="padding-top:6px">
+<div class="wrap">
+<div class="sec"><h2>시장 날씨</h2><b>반도체 먹구름은 조금 걷혔고, 금리는 여전히 흐림</b></div>
+<div class="wx">
+<div class="light"><span class="lamp"><i></i><i class="y"></i><i></i></span><div><b>AI·메모리 업황</b><span>법안 충격 이틀째인 수요일, 삼성전자는 +1.06%로 반등했지만 SK하이닉스는 −0.42%로 엇갈렸습니다. 밤사이 엔비디아·브로드컴은 반등</span></div></div>
+<div class="light"><span class="lamp"><i class="r"></i><i></i><i></i></span><div><b>연준·금리</b><span>근원 PCE 3.4%로 3년 만에 최고. 시장은 내년 1월 추가 금리 인상 가능성을 반영하고 있다는 보도입니다</span></div></div>
+<div class="light"><span class="lamp"><i class="r"></i><i class="y"></i><i></i></span><div><b>미중 관계</b><span>트럼프 대통령이 수출통제법에 "대규모 무역전쟁" 우려를 밝혔지만 서명·거부는 유보. 거부권 시한은 1월 1~2일로 보도가 엇갈립니다</span></div></div>
+<div class="light"><span class="lamp"><i></i><i class="y"></i><i></i></span><div><b>원/달러</b><span>1,338.9원(−0.4원), 소폭 내렸습니다. 외국인 매도가 멈추며 원화 약세 압력이 줄었다는 보도입니다</span></div></div>
+</div>
+<ul class="nvl">
+<li><b>새 변수</b> 정부가 23일부터 미래대응기금 여유자금의 위탁 운용을 시작했습니다. 연말까지 초과 세수 39조4,000억원이 기금에 들어올 예정이라는 보도로, 국내 기관 수급의 새 변수입니다.</li>
+<li><b>새 변수</b> 미국 반도체 수출통제법을 두고 트럼프 대통령의 거부권 행사 가능성이 거론됩니다. 다만 상·하원 만장일치 법안이라 거부해도 의회가 다시 통과시킬 수 있다는 분석이 함께 나옵니다.</li>
+</ul>
+</div>
+</section>
+
+<section class="band fx" id="force" style="padding-top:6px">
+<div class="wrap">
+<div class="sec"><h2>시장을 움직인 힘</h2><b>수요일 +0.97%: 미국이 −1.88%p를 끌어내렸는데 국내 몫이 +2.85%p로 뒤집었다</b></div>
+<div class="two">
+<div>
+<h3>수요일(12/23) 코스피 등락, 어디서 왔나</h3>
+<p class="tag" style="margin:6px 0 12px">막대 하나가 그날 등락률을 몇 %p 만들었는지입니다. 오른쪽은 올린 힘, 왼쪽은 내린 힘(눈금 ±4%p).</p>
+<div aria-label="12월 23일 코스피 등락 +0.97%의 분해: 미국 시장 -0.39%p, 미국 반도체 -1.49%p, 국내 몫 +2.85%p, 세 값의 합이 실제 등락" class="dec" role="img">
+<div class="r"><span class="nm"><i style="background:var(--a1)"></i><span>미국 시장<small>전날 밤 S&amp;P500 등락</small></span></span><div class="trk"><b style="left:45.13%;width:4.87%;background:var(--a1)"></b></div><span class="v num dn">−0.39</span></div>
+<div class="r"><span class="nm"><i style="background:var(--a3)"></i><span>미국 반도체<small>시장보다 더(덜) 움직인 만큼</small></span></span><div class="trk"><b style="left:31.38%;width:18.62%;background:var(--a3)"></b></div><span class="v num dn">−1.49</span></div>
+<div class="r"><span class="nm"><i style="background:var(--a5)"></i><span>국내 몫<small>위 둘을 뺀 나머지(정책·심리·기타)</small></span></span><div class="trk"><b style="left:50%;width:35.62%;background:var(--a5)"></b></div><span class="v num up">+2.85</span></div>
+<div class="r tot"><span>코스피 실제</span><div class="trk"><b style="left:50%;width:12.12%;background:var(--up)"></b></div><span class="v num up">+0.97%</span></div>
+<div class="ax"><span>−4%p</span><span>0</span><span>+4%p</span></div>
+</div>
+<p class="tag" style="margin:6px 0 0">세 막대를 더하면 실제 등락률입니다(−0.39 − 1.49 + 2.85 = +0.97). 국내 몫은 따로 잰 값이 아니라 실제 등락에서 미국 두 요인을 뺀 나머지라, 한국 정책·심리와 모형이 못 잡은 부분이 모두 여기 들어갑니다. 외국인·기관 매매(수급)는 원인이 아니라 돈이 드나든 통로로 보고 수급 구역에 숫자로 따로 싣습니다.</p>
+<span class="cond">해외 주도일 · 모형을 믿을 만한 날</span>
+<p class="tag" style="margin:6px 0 0">화요일 밤 반도체 ETF(SOXX)가 −4.68%로 시장(−0.42%)보다 3.81%p 약해 '해외 주도' 조건(반도체 초과분 ±2%)을 넘었습니다. 해외만 보면 약 −1.8%였을 날에 +0.97%가 나왔습니다. 화요일 한국 장이 법안 충격을 이미 −2.21%로 먼저 받았던 데다(지난 판 국내 몫 −1.92%p), 수요일엔 미래대응기금 첫날 기관 매수라는 국내 정책 변수가 겹쳤습니다. 국내 몫 +2.85%p는 '이틀 치를 되돌린 몫'과 '정책 자금'이 섞인 값으로 읽는 것이 자연스럽습니다.</p>
+
+<div class="today">
+<span class="tag">오늘(12/24) 해외 요인만으로 본 코스피 예상</span><br/>
+<b class="big up num">약 +0.5% (추정)</b>
+<p>S&amp;P500 +0.82% → +0.77%p, 반도체 초과분 약 −1.0% → −0.39%p, 상수 +0.12%p. 지수로는 약 5,249입니다. 반도체는 SOXX와 필라델피아 반도체지수 마감 값이 아직 없어 장중(오후 3시) +0.84% 보도로 넣은 추정입니다. 반도체가 시장만큼 오르지 못하면 초과분이 마이너스로 잡혀 예상치를 깎는 구조입니다. 야간선물은 확인하지 못했습니다.</p>
+</div>
+
+<h3 style="margin-top:18px">최근 5거래일, 그날 가장 센 힘</h3>
+<div class="lead5">
+<div><span class="tag">12/17</span><b class="up">+2.26%</b><i style="background:var(--a3)"></i>미국 반도체</div>
+<div><span class="tag">12/18</span><b class="dn">−0.06%</b><i style="background:var(--a5)"></i>국내 몫</div>
+<div><span class="tag">12/21</span><b class="up">+2.72%</b><i style="background:var(--a5)"></i>국내 몫</div>
+<div><span class="tag">12/22</span><b class="dn">−2.21%</b><i style="background:var(--a5)"></i>국내 몫</div>
+<div class="now"><span class="tag">12/23</span><b class="up">+0.97%</b><i style="background:var(--a5)"></i>국내 몫</div>
+</div>
+<!--vol5-->
+<div class="vol5h"><span>코스피 거래량 흐름</span><span>12/23 전일 대비 +15%</span></div>
+<div class="vol5" role="img" aria-label="최근 5거래일 코스피 거래량 12/17 1.90억주, 12/18 2.14억주, 12/21 1.93억주, 12/22 1.59억주, 12/23 1.84억주">
+<div><i style="height:42px"></i><b>1.90억</b></div>
+<div><i style="height:48px"></i><b>2.14억</b></div>
+<div><i style="height:43px"></i><b>1.93억</b></div>
+<div><i style="height:36px"></i><b>1.59억</b></div>
+<div class="now"><i style="height:41px"></i><b>1.84억</b></div>
+</div>
+<!--/vol5-->
+<p class="tag" style="margin:6px 0 0">국내 몫은 12/18 −3.70%p, 12/21 +2.63%p, 12/22 −1.92%p, 12/23 +2.85%p로 나흘째 방향을 바꿨습니다. 4거래일 연속 국내 몫이 가장 센 힘이었습니다.</p>
+<p class="tag" style="margin:4px 0 0">막대는 그날 코스피 거래량(한국거래소 마감 집계 보도 기준, 12/16·12/21·12/22·12/23은 단일 출처). 12/23 거래량은 1.84억주로 전일보다 15% 늘었고, 거래대금(11조9,857억)도 6% 늘어 반등에 참여가 조금 붙었습니다. 다음 금융 일자별 시세는 집계 범위가 달라 6~12% 크게 나옵니다.</p>
+</div>
+<div>
+<h3>심리·수급 온도계 <span class="tag">가설 지표</span></h3>
+<p class="tag" style="margin:6px 0 0">비중(%)이 아니라 '지금 시장 분위기가 어느 쪽에 쌓여 있나'를 보는 상태 표시입니다. 위 국내 몫 가운데 심리와 수급 쪽을 다섯 가지 항목으로 나눠 보고, 신호가 켜진 항목만 원인으로 지목합니다.</p>
+<div class="thermo" role="img" aria-label="심리 온도계: 냉각에서 중립 쪽으로">
+<div class="tbar"><i style="left:42%"></i></div>
+<div class="tlab"><span>냉각(공포)</span><span>중립</span><span>과열(탐욕)</span></div>
+</div>
+<ul class="sig">
+<li><span class="s on">켜짐</span><div><b>정책·제도</b>미래대응기금 여유자금 위탁 운용이 23일 시작돼 기관 매수의 배경으로 꼽혔습니다. 연말 배당 기준일 매매 구간도 이어집니다. 25일 성탄절 휴장으로 이번 주 국내 장은 24일까지입니다.</div></li>
+<li><span class="s on">켜짐</span><div><b>내러티브</b>서사가 '수출통제 충격'에서 '외국인 14일 만의 귀환·정책 자금'으로 하루 만에 옮겨 갔습니다. 유튜브 9개 채널은 '연말 무리한 매수보다 현금'을 말한 영상과 '주도주는 바뀐다'는 영상이 함께 있어 신중 2, 중립 6, 기회 1이었습니다.</div></li>
+<li><span class="s off">꺼짐</span><div><b>모멘텀</b>국내 몫이 −3.70 → +2.63 → −1.92 → +2.85%p로 매일 방향을 바꿔, 같은 방향이 이어지는 조건에 해당하지 않습니다.</div></li>
+<li><span class="s off">관찰</span><div><b>포지션</b>개인이 수요일 코스피에서 1조2,432억원을 순매도해 화요일 매수(+1조45억)를 하루 만에 덜어냈습니다. 신용잔고·예탁금 같은 누적 지표는 이번 판에서 새로 확인하지 못했습니다.</div></li>
+<li><span class="s off">미측정</span><div><b>변동성</b>VKOSPI와 수요일 VIX 마감을 확인하지 못해 판단하지 않습니다.</div></li>
+</ul>
+
+<div class="trend">
+<h3 style="font-size:15px">대세 추세: <span class="up">20일 평균 위로 올라섬</span>, 장기 하락 흐름은 그대로</h3>
+<div aria-label="코스피 종가 5,223은 20일 평균 5,182보다 높고, 60일 평균 5,529, 120일 평균 6,180보다 낮습니다" class="line" role="img">
+<div class="mk" style="left:5%"><i></i>20일 5,182</div>
+<div class="mk c" style="left:17%">종가 5,223<i></i></div>
+<div class="mk" style="left:42%"><i></i>60일 5,529</div>
+<div class="mk" style="left:90%"><i></i>120일 6,180</div>
+</div>
+<p class="tag" style="margin:4px 0 0">종가가 20일 평균을 41포인트 웃돌아 화요일(18포인트)보다 여유가 늘었습니다. 60일 평균까지는 약 306포인트. 최근 60거래일 <span class="dn num">−24.2%</span>, 1년(250거래일) <span class="up num">+27.7%</span>.</p>
+</div>
+</div>
+</div>
+<p class="note">방법: 2024.12~2026.12 코스피 일간 등락률(493거래일)을 전날 밤 S&amp;P500과 '미국 반도체 ETF(SOXX) 중 S&amp;P500으로 설명되지 않는 초과분'으로 회귀했습니다(코스피 ≈ 0.12 + 0.93×S&amp;P500 + 0.39×반도체 초과분). 해외 기업 실적처럼 공급망을 타고 오는 정보는 '미국 반도체' 몫으로 봅니다. 원화만의 움직임을 더해 국내 몫을 쪼개 보는 검증도 했지만 표본 밖 설명력이 거의 늘지 않아 넣지 않았습니다. 전체 설명력은 약 20%(앞 1년으로 만든 모형을 뒤 1년에 적용하면 14~17%)이고, 미국이 크게 움직인 날은 약 50%, 평상시는 13% 안팎이라 '해외 주도일'에만 숫자를 강하게 읽습니다. 12/23 계산에는 12/22 S&amp;P500 7,318.07·SOXX 140.61 종가(구글 시트 '원시시세')를 썼고, 지난 판이 쓴 S&amp;P500 7,314.64(단일 보도)는 시트 값으로 바꿨습니다. 오늘 예상에는 S&amp;P500 마감 보도와 필라델피아 반도체지수 장중 보도(추정)를 썼습니다. 상관 관계에 기댄 추정이며 원인을 증명하지 않습니다.</p>
+<a class="src" href="https://docs.google.com/spreadsheets/d/1lAIIpGrzsKxeTIfIqHPSp64fTNita6VyaD7ZheW3xHU/edit" rel="noopener" target="_blank">근거 데이터 보기 (구글 시트)</a>
+<div class="acct"><div class="acct-h"><b>그래서 내 계좌엔?</b><div aria-label="보유 기간" class="hz" role="group"><button aria-pressed="true" data-h="long" type="button">장기 보유</button><button aria-pressed="false" data-h="short" type="button">단기 매매</button></div></div><div data-hzt="long"><p class="ah">오늘 기준선은 해외 예상 약 5,249(+0.5%, 추정)입니다. 이번 주 마지막 국내 거래일이자 쟁점 두 개의 채점일입니다.</p><ul class="aif"><li><i class="up">▲</i><span><b>5,249 위 마감</b> 해외 요인 이상으로 오른 날. 기금·기관 수급이 이틀째 국내 몫을 받친다는 뜻으로 읽습니다.</span></li><li><i class="dn">▼</i><span><b>5,249 아래 마감</b> 미국 반등을 다 따라가지 못한 날. 수요일 국내 몫 +2.85%p 중 일부가 '첫날 효과'였다는 해석에 무게가 실립니다.</span></li></ul></div><div data-hzt="short"><p class="ah">수요일 장중 범위 두 숫자: 고가 5,312.77과 저가 5,177.49입니다.</p><ul class="aif"><li><i class="up">▲</i><span><b>5,312 돌파</b> 수요일 오후에 밀렸던 5,300선 위에서 버티는 날. 12/22 쟁점 기준(5,290.34)도 함께 넘습니다.</span></li><li><i class="dn">▼</i><span><b>5,177 아래</b> 수요일 저점과 20일 평균(5,182)을 함께 내주는 날. 반등이 하루로 끝났다는 신호입니다.</span></li></ul></div></div>
+</div>
+</section>
+
+
+<section class="band" id="flow-sec" style="padding-top:6px">
+<div class="wrap">
+<div class="sec"><h2>수급 레이더</h2><b>기관 1조원과 외국인 2천억원이 사고, 개인이 1조2천억원을 팔았다</b></div>
+<div class="vol" aria-label="거래 열기">
+<div><span>코스피 거래대금</span><b>11조9,857억</b><small class="up">전일 대비 +6%</small></div>
+<div><span>코스피 거래량</span><b>1억8,403만주</b><small class="up">전일 대비 +15% · 단일 출처</small></div>
+<div><span>코스닥 거래대금</span><b>약 7조</b><small>보도가 어림값만 제시</small></div>
+<div><span>코스닥 거래량</span><b>미확인</b><small>보도에서 찾지 못함</small></div>
+</div>
+<p class="tag" style="margin:-6px 0 14px">코스피는 거래대금이 6% 늘며 1% 올랐습니다: 참여가 조금 붙은 움직임입니다. 다만 늘어난 폭이 크지 않아 '첫날 정책 자금'이 만든 반등인지 지켜볼 필요가 있습니다. 거래 기록이 8거래일뿐이라 20일 평균 대신 전일 대비로 적었습니다. 거래대금은 SBS 등 여러 매체가 11조9,857억원으로 보도했고(싱글리스트는 11조9,795억원), 거래량은 싱글리스트 한 곳에서 확인했습니다.</p>
+<div class="two">
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th>주체</th><th class="n">코스피</th><th class="n">코스닥</th><th>한 줄 해석</th></tr></thead>
+<tbody>
+<tr><td><b>외국인</b></td><td class="n up">+2,160억</td><td class="n dn">−863억</td><td>14거래일 만에 코스피 순매수. 선물은 3,911억원 순매도</td></tr>
+<tr><td><b>기관</b></td><td class="n up">+1조254억</td><td class="n dn">−534억</td><td>미래대응기금 첫날, 투신·사모 쪽이 이끌었다는 보도</td></tr>
+<tr><td><b>개인</b></td><td class="n dn">−1조2,432억</td><td class="n up">+1,293억</td><td>화요일에 산 만큼을 하루 만에 덜었다</td></tr>
+<tr><td><b>기타법인</b></td><td class="n up">+18억</td><td class="n muted">미확인</td><td>계산값. 사실상 보합</td></tr>
+</tbody>
+</table>
+<p class="tag" style="margin-top:8px">대표값은 장 마감 뒤 최종 집계를 전한 보도(서울경제TV·네이트 뉴스 게재 기사 등) 기준입니다. 장 마감 직후 잠정 집계는 외국인 +59억~+69억(일부 −27억·−30억), 기관 +9,583억~+9,596억, 개인 −9,837억~−9,839억으로 보도됐고, 개인 −1조2,460억 보도도 있습니다. 코스닥 외국인은 −878억 보도도 있습니다. 기타법인은 세 주체 합계의 반대 부호로 계산한 값입니다. 프로그램 매매는 차익 −153억, 비차익 +1조1,512억으로 전체 +1조1,359억원(위키트리, 단일 보도). 외국인 코스피200 선물은 −3,911억(다수 보도), 다른 집계는 −5,027억입니다.</p>
+</div>
+<div>
+<h3>판 쪽 vs 받아 준 쪽 (12/23 하루)</h3>
+<p class="tag" style="margin:4px 0 0">코스피, 억원. 왼쪽은 순매도, 오른쪽은 순매수(눈금 ±1조5천억)</p>
+<div class="dec" style="margin-top:12px">
+<div class="r"><span class="nm">기관</span><div class="trk"><b style="left:50%;width:34.18%;background:var(--up)"></b></div><span class="v num up">+10,254</span></div>
+<div class="r"><span class="nm">외국인</span><div class="trk"><b style="left:50%;width:7.2%;background:var(--up)"></b></div><span class="v num up">+2,160</span></div>
+<div class="r"><span class="nm">개인</span><div class="trk"><b style="left:8.56%;width:41.44%;background:var(--dn)"></b></div><span class="v num dn">−12,432</span></div>
+<div class="r"><span class="nm"><span>기타법인<small>계산값</small></span></span><div class="trk"><b style="left:50%;width:0.06%;background:var(--up)"></b></div><span class="v num up">+18</span></div>
+<div class="ax"><span>−1.5조</span><span>0</span><span>+1.5조</span></div>
+</div>
+<div class="acc5">
+<div class="a5h"><b>개인이 판 물량 중 기관이 받은 몫</b><span>= 기관 1조254억 ÷ 개인 순매도 1조2,432억 (12/23, 최종 집계 보도)</span></div>
+<div class="a5b"><i style="width:82.5%"></i><span>약 82%</span></div>
+<p class="tag" style="margin:6px 0 0">화요일엔 외국인이 판 것을 개인이 받았고, 수요일엔 개인이 판 것을 대부분 기관이 받았습니다. 프로그램 비차익(여러 종목을 바구니로 한꺼번에 사는 매매)도 +1조1,512억원으로, 지수 전체를 담는 돈이 들어온 날의 모습과 맞습니다. 비율은 계산값입니다.</p>
+</div>
+</div>
+</div>
+<div class="deep">
+<div class="vh"><h3>한 단계 더: 외국인은 무엇을 사고 무엇을 팔았나</h3><span class="tag">12/23 코스피, 억원</span></div>
+<div class="two">
+<div>
+<h3 style="font-size:15px">현물은 샀지만 선물은 팔았다</h3>
+<div class="dec" style="margin-top:10px">
+<div class="r"><span class="nm">현물</span><div class="trk"><b style="left:50%;width:7.2%;background:var(--up)"></b></div><span class="v num up">+2,160</span></div>
+<div class="r"><span class="nm">코스피200 선물</span><div class="trk"><b style="left:36.96%;width:13.04%;background:var(--dn)"></b></div><span class="v num dn">−3,911</span></div>
+</div>
+<p class="dd"><b>읽는 법</b> 눈금 ±1조5천억원. 현물 순매수 규모보다 선물 순매도가 더 컸습니다. 주식을 다시 사들이기 시작했다기보다, 13거래일 매도 뒤 숨을 고르면서 지수 하락 대비는 남겨 둔 모습으로 읽을 수 있습니다. 연구원들도 '매수 강도가 약해 추세 전환으로 보기는 이르다'고 봤습니다.</p>
+</div>
+<div>
+<h3 style="font-size:15px">오른 것은 원전·희토류·건설</h3>
+<p class="dd" style="margin-top:10px"><b>강세 업종</b> 미국 수출통제에 중국이 희토류 공급 제한으로 맞설 수 있다는 관측에 고려아연이 9.18% 올랐고, 원전·원전 해체·건설주가 함께 강했습니다(서울파이낸스·핀포인트뉴스·이코노미퀸). 반도체는 삼성전자 +1.06%, SK하이닉스 −0.42%로 엇갈렸습니다.</p>
+<p class="dd"><b>확인 못 한 것</b> 외국인 종목별 순매수·순매도 상위, 기관 속(금융투자·연기금·투신·보험)별 금액은 두 매체 이상에서 확인하지 못해 싣지 않았습니다. '연기금은 순매도'였다는 보도만 있습니다.</p>
+</div>
+</div>
+<p class="tag" style="margin:8px 0 0">출처: 선물은 마감 보도(SBS 등 다수, 다른 집계 −5,027억), 업종은 마감 시황 보도 종합. 순위·금액은 마감 확정치와 다를 수 있습니다.</p>
+</div>
+<div class="voices">
+<div class="vh"><h3>주체별 속마음: 오늘 왜, 다음엔 어떻게</h3><span class="tag">수급 데이터로 읽은 가상의 1인칭 독백입니다. 실제 발언이 아니며, '다음엔'은 데이터에 근거한 추정입니다.</span></div>
+<div class="vgrid">
+<div class="vc up-b"><div class="who2"><span class="av">기</span><b>기관</b><em class="num up">+1조254억</em></div>
+<div class="vt"><span>오늘 왜</span><p>"새로 맡은 기금 돈이 들어온 첫날이다. 화요일에 크게 빠진 대형주를 지수 바구니째 담았다."</p></div>
+<div class="vt nx"><span>다음엔</span><p>"기금이 연말까지 더 들어온다면 매수 여력은 남는다. 다만 결산 직전이라 속도는 조절한다."</p></div>
+<span class="ev2">근거: 기관 +1조254억, 프로그램 비차익 +1조1,512억 · 다음 근거: 초과 세수 39조4,000억원 전입 예정 보도</span></div>
+<div class="vc up-b"><div class="who2"><span class="av">외</span><b>외국인</b><em class="num up">+2,160억</em></div>
+<div class="vt"><span>오늘 왜</span><p>"13거래일 동안 충분히 덜었다. 법안이 대통령 손에서 멈출 수도 있다는 말이 나와 팔던 손을 멈췄다."</p></div>
+<div class="vt nx"><span>다음엔</span><p>"선물로는 아직 하락에 대비해 두었다. 거부권 여부를 보고 현물을 더 살지 정한다."</p></div>
+<span class="ev2">근거: 14거래일 만의 현물 순매수(잠정 집계는 보합권), 선물 −3,911억 · 다음 근거: 트럼프 '무역전쟁 우려' 발언</span></div>
+<div class="vc dn-b"><div class="who2"><span class="av">개</span><b>개인</b><em class="num dn">−1조2,432억</em></div>
+<div class="vt"><span>오늘 왜</span><p>"화요일 5,100대에서 담은 물량이 하루 만에 5,300 가까이 올라와 수익을 챙겼다."</p></div>
+<div class="vt nx"><span>다음엔</span><p>"연휴와 배당 기준일 전이라 현금을 조금 들고 1월을 보려 한다. 코스닥은 오히려 샀다."</p></div>
+<span class="ev2">근거: 22일 +1조45억 → 23일 −1조2,432억 · 다음 근거: 코스닥 +1,293억</span></div>
+<div class="vc up-b"><div class="who2"><span class="av">법</span><b>기타법인</b><em class="num up">+18억</em></div>
+<div class="vt"><span>오늘 왜</span><p>"오른 날이라 서두를 이유가 없었다. 사고판 게 거의 같았다."</p></div>
+<div class="vt nx"><span>다음엔</span><p>"연말 결산까지는 계획한 것만 한다."</p></div>
+<span class="ev2">근거: 세 주체 합계로 계산한 +18억 · 다음 근거: 22일 +1,211억(계산값)</span></div>
+</div>
+</div>
+<div class="cards3">
+<div class="card"><span class="tag">원/달러 (23일 15:30)</span><b class="big">1,338.9원</b><p>−0.4원, 소폭 하락. 1,337.1원에 출발했습니다(아시아경제·철강금속신문·토큰포스트). 12/19 쟁점 ③의 기준(1,338.1원)까지는 0.8원 남았습니다.</p></div>
+<div class="card"><span class="tag">코스닥</span><b class="big">740.53</b><p>−0.50%, 이틀째 하락. 개인이 1,293억원을 샀고 외국인(−863억)·기관(−534억)이 팔았습니다. 코스피와 엇갈렸습니다.</p></div>
+<div class="card"><span class="tag">코스피 장중 진폭</span><b class="big">135p</b><p>고가 5,312.77과 저가 5,177.49의 차이(계산값, 위키트리 보도). 장중 내내 화요일 종가(5,173.41) 위에서 움직였습니다.</p></div>
+</div>
+<div class="acct"><div class="acct-h"><b>그래서 내 계좌엔?</b><div aria-label="보유 기간" class="hz" role="group"><button aria-pressed="true" data-h="long" type="button">장기 보유</button><button aria-pressed="false" data-h="short" type="button">단기 매매</button></div></div><div data-hzt="long"><p class="ah">기관 순매수가 이틀째(22일 +63억, 23일 +1조254억)입니다. 오늘이 사흘째인지가 12/22 쟁점 ②의 채점 기준입니다.</p><ul class="aif"><li><i class="up">▲</i><span><b>24일도 기관 순매수</b> 기금 자금이 하루로 끝나지 않는다는 첫 근거. 지수형 상품의 받침이 국내 기관으로 옮겨 오는지 볼 수 있습니다.</span></li><li><i class="dn">▼</i><span><b>24일 기관 순매도</b> 수요일 1조원이 첫날 몰린 자금이었다는 해석에 힘이 실립니다. 연휴 뒤 수급을 다시 봐야 합니다.</span></li></ul></div><div data-hzt="short"><p class="ah">오늘 숫자 하나: 외국인 코스피200 선물 순매도 3,911억원입니다.</p><ul class="aif"><li><i class="up">▲</i><span><b>선물도 순매수로 돌아섬</b> 현물·선물이 함께 사는 날. 외국인의 숨 고르기가 방향 전환으로 넘어가는지 볼 신호입니다.</span></li><li><i class="dn">▼</i><span><b>현물 다시 순매도</b> 수요일 순매수가 하루짜리였다는 뜻. 15거래일째 매도 흐름이 이어지는지 봅니다.</span></li></ul></div></div>
+</div>
+</section>
+
+<section class="band" id="stocks" style="padding-top:6px">
+<div class="wrap">
+<div class="sec"><h2>종목</h2><b>액티브는 주인공 3개, 패시브는 지수 전체</b></div>
+<h3 style="margin-bottom:12px">액티브: 수요일의 주인공</h3>
+<div class="stocks">
+<article class="stk"><h3>삼성전자</h3><div class="px num up">+1.06%</div><p>18만800원. 화요일 −3.61% 뒤 하루 만에 반등해 12/21 쟁점 ③의 기준(17만8,100원)을 2,700원 웃돌아 충족했습니다. 전날 낙폭이 컸던 데 따른 저가 매수가 들어왔다는 분석입니다.</p><span class="obs">관찰: 연말 배당 기준일 전후로 18만원 위를 지키는지</span></article>
+<article class="stk"><h3>SK하이닉스</h3><div class="px num dn">−0.42%</div><p>117만7,000원. 삼성전자와 달리 이틀째 밀려 12/21 쟁점 ②의 기준(122만5,000원)을 4만8,000원 밑돌아 미충족으로 끝났습니다. 12/23 쟁점 ① 기준(118만2,000원)보다도 5,000원 아래입니다.</p><span class="obs">관찰: 12/28까지 118만2,000원을 되찾는지(12/23 쟁점 ①)</span></article>
+<article class="stk"><h3>고려아연</h3><div class="px num up">+9.18%</div><p>미국의 대중국 반도체 수출통제가 강해지면 중국이 희토류 공급을 죌 수 있다는 관측에 급등했습니다(한스경제·서울파이낸스). 원전·희토류·건설주가 이날 지수 위 업종이었습니다.</p><span class="obs">관찰: 거부권 소식이 나오면 희토류 테마가 어떻게 반응하는지</span></article>
+</div>
+<div class="pv">
+<div class="box"><h3>패시브: 지수를 들고 있다면</h3>
+<ul>
+<li>코스피는 수요일 +0.97%로 화요일 낙폭(−2.21%)의 절반가량을 되찾았습니다.</li>
+<li>시가(5,200.64)부터 화요일 종가 위에서 출발했고, 장중 5,312.77까지 올랐다가 오름폭을 줄였습니다.</li>
+<li>프로그램 비차익 매수가 1조1,512억원(단일 보도)으로, 지수 바구니째 담는 매수가 많았던 날입니다. 현대차는 +0.16%(31만6,500원)로 보합권이었습니다.</li>
+</ul>
+</div>
+<div class="box"><h3>이번 주 반도체 숫자 체크</h3>
+<ul>
+<li><b>24일(오늘)</b> 연휴 전 마지막 국내 장. 12/22 쟁점(코스피 5,290.34·기관 사흘째·현대차 31만4,000원)과 12/19 쟁점 채점</li>
+<li><b>24일(현지)</b> 미국 조기 폐장. 12/23 쟁점 ②의 필라델피아 반도체지수 종가가 이날 정해집니다</li>
+<li><b>1월 1~2일</b> 트럼프 대통령의 수출통제법 거부권 행사 시한(보도마다 다름)</li>
+</ul>
+</div>
+</div>
+<div class="dis"><b>발표 한 줄 번역</b><span><b>'미래대응기금 여유자금 위탁 운용 개시'</b>는 정부가 기금에 쌓인 돈 가운데 당장 쓰지 않는 몫을 자산운용사 등에 맡겨 주식·채권으로 굴리기 시작했다는 뜻입니다. 기획예산처 관계자는 2026년도 기금운용계획에 따라 23일부터 운용을 시작했다고 밝혔고, 연말까지 올해 초과 세수 39조4,000억원이 기금에 들어올 예정이라고 보도됐습니다. 얼마가 주식에 들어가는지는 공개되지 않았습니다.</span></div>
+<div class="acct"><div class="acct-h"><b>그래서 내 계좌엔?</b><div aria-label="보유 기간" class="hz" role="group"><button aria-pressed="true" data-h="long" type="button">장기 보유</button><button aria-pressed="false" data-h="short" type="button">단기 매매</button></div></div><div data-hzt="long"><p class="ah">메모리 두 종목이 갈렸습니다. 삼성전자 18만800원(반등), SK하이닉스 117만7,000원(이틀째 하락).</p><ul class="aif"><li><i class="up">▲</i><span><b>SK하이닉스 118만2,000원 회복</b> 수출통제법 충격이 화요일 하루에 그쳤다는 근거가 하나 더 쌓입니다(12/23 쟁점 ①).</span></li><li><i class="dn">▼</i><span><b>117만7,000원 아래로 더 밀림</b> 장비 규제 조항에 더 민감한 종목으로 시장이 읽고 있다는 뜻입니다. 삼성전자와의 차이가 벌어지는지 봅니다.</span></li></ul></div><div data-hzt="short"><p class="ah">오늘의 관찰 포인트는 현대차 31만4,000원(12/22 쟁점 ③ 기준)입니다.</p><ul class="aif"><li><i class="up">▲</i><span><b>31만4,000원 위 마감</b> 월요일 15% 급등분을 사흘째 지켜 낸 날. 쟁점 ③이 충족됩니다.</span></li><li><i class="dn">▼</i><span><b>31만4,000원 아래</b> 수요일 장중 30만8,500원까지 밀렸던 흐름이 마감까지 이어지는 날. 급등 뒤 되돌림이 시작됐다는 신호입니다.</span></li></ul></div></div>
+</div>
+</section>
+
+<section class="band" id="debate" style="padding-top:6px">
+<div class="wrap">
+<div class="sec"><h2>쟁점 한 판</h2><b>미래대응기금이 받친 반등, 올해 마지막 거래일(12/30)까지 이어질까</b></div>
+<div class="vs">
+<div><h3 class="dn">첫날 효과에 그친다</h3>
+<ul>
+<li>기관 매수는 투신·사모 창구에 몰렸고 연기금은 순매도였다는 보도가 있다. 기금 첫날 자금이 한꺼번에 들어온 모습일 수 있다.</li>
+<li>외국인은 현물을 샀지만 선물은 3,911억원을 팔았다. 연구원들도 매수 강도가 약해 추세 전환으로 보기 이르다고 했다.</li>
+<li>근원 PCE가 3.4%로 3년 만에 최고였고, 시장은 1월 추가 인상 가능성을 반영 중이다. 수요일 장중 5,300선도 지키지 못했다.</li>
+</ul>
+</div>
+<div><h3 class="up">연말까지 이어진다</h3>
+<ul>
+<li>연말까지 초과 세수 39조4,000억원이 기금에 들어올 예정이라는 보도로, 기관 매수 여력이 첫날로 끝나지 않을 수 있다.</li>
+<li>외국인이 13거래일 매도를 멈췄고, 해외 연기금 연말 리밸런싱 매수가 들어올 수 있다는 분석도 나왔다.</li>
+<li>밤사이 미국 3대 지수가 올랐고, 트럼프 대통령이 수출통제법에 우려를 밝혀 반도체 악재가 누그러질 여지가 생겼다.</li>
+</ul>
+</div>
+</div>
+<div class="quote">
+<p><b>유진투자증권 이준영 연구원</b> (12/23 보도): 이날 기관 매수에는 미래대응기금 여유자금 투입이 영향을 준 것으로 봤습니다.</p>
+<p><b>iM증권 양현경 연구원</b> (12/23 보도): 외국인 순매수 전환을 지수 상승 요인으로 꼽으면서도, 매수 강도가 약해 추세가 바뀌었다고 보기는 이르다고 진단했습니다.</p>
+<p><b>iM증권 이상헌 연구원</b> (12/23 보도): 외국인 매도가 줄고 해외 연기금의 리밸런싱 매수가 들어올 수 있어 연말 반등 가능성이 커졌다고 평가했습니다.</p>
+<span class="tag">언론 보도(헤럴드경제·뉴스토마토·서울경제TV 등 23일 마감 시황 종합) 인용, 요약·의역.</span>
+</div>
+<div class="yt9">
+<div class="vh"><h3>유튜브 9개 채널은 지금 어떻게 보나</h3><span class="tag">12/24 새벽 각 채널 RSS 기준 · 채널명을 누르면 최근 3일 새 영상 목록</span></div>
+<div class="ybar" role="img" aria-label="관점 분포: 신중 2, 중립 6, 기회 1"><i class="dn" style="width:22.2%">신중 2</i><i class="mu" style="width:66.7%">중립 6</i><i class="up" style="width:11.1%">기회 1</i></div>
+<p class="ysum"><b>한 줄 정리:</b> 수요일 반등 뒤 올라온 영상은 '외국인 귀환은 반갑지만 연말 무리한 매수는 조심'이라는 톤이 많았고, 코스피를 들어올린 수급의 정체를 묻는 시황 영상도 나왔습니다. 새벽 미국 시황 영상은 PCE 상회 속 3대 지수 반등과 트럼프의 수출통제법 거부권 시사를 다뤘습니다. 박종훈의 지식한방은 12/20 이후 새 영상이 없고, 소수몽키·장르만 여의도는 12/22 이후 새 시장 영상이 없어 지난 판과 같은 영상을 실었습니다. 언더스탠딩은 주식시장 영상이 없어 가장 최근 경제 영상을 실었습니다.</p>
+<div class="ygrid"><div class="yc" data-h="@3protv"><div class="yh"><b class="st dn">신중</b><button type="button" class="ch" aria-expanded="false">삼프로TV<i class="cv"></i></button><span class="tag">구독 304만 · 12/23</span></div><a class="yt" href="https://www.youtube.com/watch?v=DTY0R15ipkE" target="_blank" rel="noopener">12월 23일 마감시황: 급등주를 쫓기보다 현금을 들고 1월을 준비할 때라는 시각</a><p class="ys">수요일 마감을 정리하며, 연말에 급등주를 따라가기보다 현금 비중을 두고 1월 장세를 준비하는 편이 낫다고 본 방송입니다(제목 기준). 24일 새벽 모닝브리핑은 PCE 상회 속 뉴욕 3대 지수 반등과 트럼프의 칩법 거부권 시사를 다뤘습니다.</p><div class="yl" hidden></div></div><div class="yc" data-h="@understanding."><div class="yh"><b class="st mu">중립</b><button type="button" class="ch" aria-expanded="false">언더스탠딩<i class="cv"></i></button><span class="tag">구독 142만 · 12/23</span></div><a class="yt" href="https://www.youtube.com/watch?v=7xk_uqenH6Q" target="_blank" rel="noopener">10년 에너지 논쟁 뒤집은 공론화위, 2040년까지 원전 최소 7기 더 필요</a><p class="ys">주식시장 영상이 없어 가장 최근 경제 영상을 실었습니다. 원전 공론화위원회가 원전 비중 30~50%를 권고한 의미와, 전력 수요 전망에 따라 필요한 신규 원전 수가 달라진다는 점을 짚었습니다(설명란 요약 기준). 수요일 원전주 강세와 이어지는 주제입니다.</p><div class="yl" hidden></div></div><div class="yc" data-h="@kpunch"><div class="yh"><b class="st dn">신중</b><button type="button" class="ch" aria-expanded="false">박종훈의 지식한방<i class="cv"></i></button><span class="tag">구독 125만 · 12/20</span></div><a class="yt" href="https://www.youtube.com/watch?v=nIhILz_x8Qc" target="_blank" rel="noopener">산타랠리가 온다지만, 걸리는 것이 하나 있다</a><p class="ys">12/20 이후 새 영상이 없어 지난 판과 같은 영상입니다. 설명란의 '산타랠리와 금리 5%' 칼럼 예고로 보아 금리를 걸림돌로 본 것으로 보입니다.</p><div class="yl" hidden></div></div><div class="yc" data-h="@koreanstockrider"><div class="yh"><b class="st mu">중립</b><button type="button" class="ch" aria-expanded="false">증시각도기TV<i class="cv"></i></button><span class="tag">구독 51.3만 · 12/23</span></div><a class="yt" href="https://www.youtube.com/watch?v=d12oIFjt2Js" target="_blank" rel="noopener">12월 23일 한국시황: 오늘 코스피를 들어올린 수급의 정체는?</a><p class="ys">수요일 반등을 이끈 매수 주체가 누구인지를 묻고, 한국은행의 금리·집값 관련 분석과 삼성전자 배당을 받으려면 언제까지 보유해야 하는지를 함께 다룬 시황 영상입니다(제목 기준).</p><div class="yl" hidden></div></div><div class="yc" data-h="@JTBCSHOW"><div class="yh"><b class="st mu">중립</b><button type="button" class="ch" aria-expanded="false">장르만 여의도<i class="cv"></i></button><span class="tag">구독 71.5만 · 12/22</span></div><a class="yt" href="https://www.youtube.com/watch?v=5_CDUiI92l8" target="_blank" rel="noopener">삼성전자 목표가, 최대 69만원에서 최저 27만원까지 벌어진 이유</a><p class="ys">12/22 이후 새 경제 영상이 없어 지난 판과 같은 영상입니다. 경제썰전 코너로, 미 상원의 AI 칩 대중국 수출통제 강화가 삼성전자·SK하이닉스에 미칠 영향과 증권사별 목표가가 크게 엇갈리는 이유를 다뤘습니다(설명란 목차 기준).</p><div class="yl" hidden></div></div><div class="yc" data-h="@sosumonkey"><div class="yh"><b class="st mu">중립</b><button type="button" class="ch" aria-expanded="false">소수몽키<i class="cv"></i></button><span class="tag">구독 116만 · 12/22</span></div><a class="yt" href="https://www.youtube.com/watch?v=xvRHYoNfc4M" target="_blank" rel="noopener">AI 해킹 공포에 아날로그가 다시 뜬다? 잊혔던 업종의 부활일까</a><p class="ys">12/22 이후 새 영상이 없어 지난 판과 같은 영상입니다. AI 해킹 걱정이 커지며 한동안 외면받던 아날로그 관련 종목이 다시 주목받는 현상을 짚고, 이것이 일시적인지를 물었습니다(제목 기준).</p><div class="yl" hidden></div></div><div class="yc" data-h="@chaegookjang"><div class="yh"><b class="st up">기회</b><button type="button" class="ch" aria-expanded="false">채국장의 코스피2만행 머니버스<i class="cv"></i></button><span class="tag">구독 15.9만 · 12/23</span></div><a class="yt" href="https://www.youtube.com/watch?v=yiOEp1EA4Jg" target="_blank" rel="noopener">AI 주식이 더 올라도 주도주는 바뀐다? 켄 피셔가 포착한 변화</a><p class="ys">미국 운용사 대표 켄 피셔의 시각을 빌려, AI 관련 주식의 상승이 이어지더라도 시장을 이끄는 종목은 바뀔 수 있다고 본 대담 2부입니다(12/17 촬영, 제목 기준). 설명란은 연말 산타 랠리 전망을 함께 예고했습니다.</p><div class="yl" hidden></div></div><div class="yc" data-h="@hk_koreamarket"><div class="yh"><b class="st mu">중립</b><button type="button" class="ch" aria-expanded="false">한경 코리아마켓<i class="cv"></i></button><span class="tag">구독 77만 · 12/23</span></div><a class="yt" href="https://www.youtube.com/watch?v=vi3dBJMaXyI" target="_blank" rel="noopener">한경 경제부 기자들이 짚어본 '2027 경제정책방향'</a><p class="ys">정부의 2027년 경제정책방향을 경제부 기자들이 풀어 본 영상입니다. 설명란 태그는 민생 회복과 성장 전망이며, 주식시장을 직접 다루지는 않습니다.</p><div class="yl" hidden></div></div><div class="yc" data-h="@syukaworld"><div class="yh"><b class="st mu">중립</b><button type="button" class="ch" aria-expanded="false">슈카월드<i class="cv"></i></button><span class="tag">구독 375만 · 12/23</span></div><a class="yt" href="https://www.youtube.com/watch?v=WLwaBQmWTgI" target="_blank" rel="noopener">우수한 경쟁력에도 주가는 역사적 저점 근처, 신세계는 왜?</a><p class="ys">국내 백화점 1위 신세계가 경쟁력에 비해 주가가 낮은 이유를 짚고, 일본의 주가 부양 성공 사례를 비교한 영상입니다(설명란 목차 기준). 지수 전망이 아닌 개별 기업·밸류업 시각입니다.</p><div class="yl" hidden></div></div></div>
+<p class="tag" style="margin:10px 0 0">대상: 삼프로TV, 언더스탠딩, 한경 코리아마켓, 슈카월드, 박종훈의 지식한방, 소수몽키, 장르만 여의도, 증시각도기TV, 채국장의 코스피2만행 머니버스. 9개 채널 모두 RSS를 읽었고, 12/21 이후 최신 시장 관련 영상 1개(쇼츠 제외)를 골라 제목과 설명란을 바탕으로 요지를 의역했습니다(본편 전체를 요약한 것은 아님). 날짜는 업로드일입니다. 제목 속 매매 표현은 관점으로 바꿔 적었습니다. 출연자 개인 견해이며 매수·매도 권유가 아닙니다.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="cal" style="padding-top:6px">
+<div class="wrap">
+<div class="sec"><h2>다음 분수령과 지난 판단</h2><b>12/21 쟁점은 '안 번진다'로 확정. 외국인 순매수 기준이 처음으로 충족됐다</b></div>
+<div class="two">
+<div>
+<h3>앞으로 볼 일정</h3>
+<div class="tl" id="calList"></div>
+</div>
+<div aria-label="1분 공부 카드 뒤집기" aria-pressed="false" class="flip" id="flip" role="button" tabindex="0">
+<div class="flip-in">
+<div class="face f"><span style="opacity:.85;font-size:14px">1분 공부 · 눌러서 뒤집기</span><b id="fq"></b></div>
+<div class="face b" id="fa"></div>
+</div>
+</div>
+</div>
+<div class="sb">
+<h3>판단 기록, 어떻게 됐나</h3>
+<div class="sbt" role="table" aria-label="쟁점별 판정 결과">
+<div class="sbr hd" role="row"><span role="columnheader">쟁점 (제기일)</span><span role="columnheader">결론</span><span role="columnheader">기준 충족</span><span role="columnheader">한 줄 근거</span></div>
+<div class="sbr new" role="row"><span role="cell"><b>미래대응기금이 받친 반등, 연말까지 이어질까</b><small>12/24 · 새 쟁점</small></span><span role="cell"><em class="pill mu">대기</em><small>12/30 채점</small></span><span role="cell" class="dots"><i class="w"></i><i class="w"></i><i class="w"></i><small>0/3</small></span><span role="cell">기준은 아래 '기준별 상세 보기'</span></div>
+<div class="sbr" role="row"><span role="cell"><b>미 수출통제법, 한국 반도체엔 하루 충격일까</b><small>12/23</small></span><span role="cell"><em class="pill mu">진행 중</em><small>12/28 채점</small></span><span role="cell" class="dots"><i class="w"></i><i class="w"></i><i class="w"></i><small>0/3</small></span><span role="cell">23일 SK하이닉스 117만7,000원(① 기준 아래), 코스피 5,223.44(③ 기준 위)</span></div>
+<div class="sbr" role="row"><span role="cell"><b>기관이 끌어올린 반등, 5,300선 넘어 이어질까</b><small>12/22</small></span><span role="cell"><em class="pill mu">진행 중</em><small>오늘(12/24) 채점</small></span><span role="cell" class="dots"><i class="w"></i><i class="w"></i><i class="w"></i><small>0/3 확정 전</small></span><span role="cell">23일 종가 5,223.44(① 기준 아래), 기관 이틀째 순매수(② 진행 중), 현대차 31만6,500원(③ 기준 위)</span></div>
+<div class="sbr" role="row"><span role="cell"><b>마이크론 전망 실망, 한국 메모리로 번질까</b><small>12/21</small></span><span role="cell"><em class="pill up">안 번진다</em><small>확정</small></span><span role="cell" class="dots"><i class="y"></i><i></i><i class="y"></i><small>2/3</small></span><span role="cell">반도체 수출 +237.3%, 23일 삼성전자 18만800원(기준 위). SK하이닉스 117만7,000원은 기준 아래</span></div>
+<div class="sbr" role="row"><span role="cell"><b>외국인 11거래일 연속 매도, 이번 주엔 멈출까</b><small>12/19 주간판</small></span><span role="cell"><em class="pill mu">진행 중</em><small>오늘(12/24) 채점</small></span><span role="cell" class="dots"><i class="y"></i><i class="w"></i><i class="w"></i><small>1/3 확정 전</small></span><span role="cell">23일 외국인 +2,160억으로 ① 충족(잠정 집계는 보합권). 23일 종가 5,223.44는 기준 위, 환율 1,338.9원은 기준 위(불리)</span></div>
+<div class="sbr" role="row"><span role="cell"><b>미국 반도체 급반등, 하루짜리일까</b><small>12/17</small></span><span role="cell"><em class="pill up">이어졌다</em></span><span role="cell" class="dots"><i class="y"></i><i class="y"></i><i></i><small>2/3</small></span><span role="cell">SOX 18일 상승 마감, 21일 SK하이닉스 124만7,000원. 외국인 순매수는 미충족</span></div>
+<div class="sbr" role="row"><span role="cell"><b>자사주 방파제 이후 5,000선 버틸까</b><small>12/15</small></span><span role="cell"><em class="pill up">버틴다</em></span><span role="cell" class="dots"><i></i><i class="y"></i><i class="y"></i><small>2/3</small></span><span role="cell">17일 종가 5,153.66, 18일 SK하이닉스 +0.08%. 외국인 순매수는 미충족</span></div>
+<div class="sbr" role="row"><span role="cell"><b>AI 자금난, 한국 반도체로 번질까</b><small>12/11</small></span><span role="cell"><em class="pill dn">번졌다</em></span><span role="cell"><small>결과로 판정</small></span><span role="cell">당일 삼성전자 −5.89%, SK하이닉스 −8.12%, 코스피 −5.36%</span></div>
+<div class="sbr" role="row"><span role="cell"><b>매파 연준인가, 반도체 훈풍인가</b><small>12/10</small></span><span role="cell"><em class="pill dn">매파 연준</em></span><span role="cell" class="dots"><i class="y"></i><i></i><i></i><small>1/3</small></span><span role="cell">지수는 올랐지만 외국인·환율은 따라오지 않았다</span></div>
+<div class="sbr" role="row"><span role="cell"><b>순환매 반등, 이어질까</b><small>12/9</small></span><span role="cell"><em class="pill up">이어졌다</em></span><span role="cell" class="dots"><i class="y"></i><i></i><i class="y"></i><small>2/3</small></span><span role="cell">지수는 올랐지만 주도는 순환매가 아닌 반도체였다</span></div>
+<div class="sbr" role="row"><span role="cell"><b>금리 인상, 이미 주가에 반영됐나</b><small>12/8</small></span><span role="cell"><em class="pill dn">반영 안 됨</em><small>확정</small></span><span role="cell" class="dots"><i class="y"></i><i></i><i></i><small>1/3</small></span><span role="cell">연준이 추가 인상을 시사했고, 외국인은 11일에도 2.7조원을 팔았다</span></div>
+<div class="sbr" role="row"><span role="cell"><b>일시적 충격인가, 추세 전환인가</b><small>12/4</small></span><span role="cell"><em class="pill dn">추세 전환</em></span><span role="cell" class="dots"><i class="y"></i><i></i><i></i><small>1/3</small></span><span role="cell">외국인 사흘 연속 매도, 5,226선도 깨졌다</span></div>
+</div>
+<p class="sbk"><b>지금까지를 관통한 한 가지:</b> 외국인 순매수를 물은 기준은 22일까지 한 번도 충족되지 않았습니다(11일 −2조6,918억부터 22일 −1조1,319억까지 13거래일 연속 매도). 23일 +2,160억원(최종 집계 보도)으로 12/19 쟁점 ①이 처음 충족됐습니다. 다만 장 마감 직후 잠정 집계는 +59억원 안팎, 일부는 순매도로 적을 만큼 작은 규모였고, 같은 날 선물은 3,911억원 순매도였습니다.</p>
+<details class="sbd"><summary>기준별 상세 보기</summary>
+<ol>
+<li><b>12/24 쟁점(새)</b> ① 12/30 코스피 종가 ≥ 5,223.44(12/23 종가): 대기 ② 12/24·28·29·30 네 거래일 중 기관 코스피 순매수가 사흘 이상: 대기 ③ 12/30 SK하이닉스 종가 ≥ 117만7,000원(12/23 종가): 대기. 셋 중 둘 이상이면 '연말까지 이어진다', 아니면 '첫날 효과에 그친다'. 채점일 12/30(수) 국내 마감(31일 휴장).</li>
+<li><b>12/23 쟁점</b> ① 12/28 SK하이닉스 종가 ≥ 118만2,000원: 대기(23일 117만7,000원) ② 12/24(현지) 필라델피아 반도체지수 종가 ≥ 9,550.37: 대기(기준값은 지난 판의 단일 출처 값이며, 12/22 종가는 9,662.64로 확인됨. 기준 숫자는 그대로 둡니다) ③ 12/28 코스피 종가 ≥ 5,173.41: 대기(23일 5,223.44). 셋 중 둘 이상이면 '하루 충격'.</li>
+<li><b>12/22 쟁점</b> ① 12/24 코스피 종가 ≥ 5,290.34: 오늘 마감(23일 5,223.44) ② 12/22~24 기관 코스피 순매수가 사흘 모두: 오늘 마감(22일 +63억, 23일 +1조254억) ③ 12/24 현대차 종가 ≥ 31만4,000원: 오늘 마감(23일 31만6,500원). 셋 중 둘 이상이면 '이어진다'.</li>
+<li><b>12/21 쟁점</b> ① 12월 1~20일 반도체 수출 전년 같은 기간보다 증가: 충족(392억7,900만달러, +237.3%, 관세청 잠정치) ② 12/23 SK하이닉스 종가 ≥ 122만5,000원: 미충족(117만7,000원, −0.42%) ③ 12/23 삼성전자 종가 ≥ 17만8,100원: 충족(18만800원, +1.06%). 판정 '안 번진다'(2/3).</li>
+<li><b>12/19 쟁점(주간판)</b> ① 12/21~24 중 외국인 코스피 순매수가 하루 이상: 충족(23일 +2,160억, 최종 집계 보도. 잠정 +59억, 일부 −27억·−30억 보도) ② 12/24 코스피 종가 ≥ 5,150.48: 오늘 마감(23일 5,223.44) ③ 12/24 원/달러(15:30) &lt; 1,338.1원: 오늘 마감(23일 1,338.9원). 셋 중 둘 이상이면 '멈춘다(매도 압력 완화)'.</li>
+<li><b>12/17 쟁점</b> ① 12/18(현지) 필라델피아 반도체지수 상승 마감: 충족(10,194.41, +0.14%, 야후 파이낸스·인베스팅닷컴. 일부 매체는 하락 표기, 같은 날 SOXX −0.03%) ② 12/21 SK하이닉스 종가 ≥ 122만9,934원: 충족(124만7,000원) ③ 12/17~21 중 외국인 코스피 순매수 하루 이상: 미충족(17일 −4,829억, 18일 −2,938억, 21일 −4,210억). 판정 '이어졌다'.</li>
+<li><b>12/15 쟁점</b> ① 12/15~17 외국인 순매수 하루 이상: 미충족 ② 12/17 종가 ≥ 5,064.32: 충족(5,153.66) ③ 12/18 SK하이닉스 상승 마감: 충족(122만5,000원, +0.08%). 판정 '버틴다'.</li>
+<li><b>12/11 쟁점</b> 판정 기준을 정하지 않은 쟁점이라 당일 결과로 판정했습니다. 코스피 −5.36%, 매도 사이드카, 외국인 −2조6,918억.</li>
+<li><b>12/10 쟁점</b> ① SK하이닉스 &gt; 122만9,000원: 충족(126만8,000원) ② 외국인 현물 순매수: 미충족(−4,568억) ③ 원/달러 &lt; 1,319.9원: 미충족(1,321.2원)</li>
+<li><b>12/9 쟁점</b> ① 12/10 종가 ≥ 5,328.41: 충족 ② 이틀 연속 기관 순매수: 미충족(9일 −5,179억) ③ 12/10 코스닥 &gt; 729.53: 충족(733.78)</li>
+<li><b>12/8 쟁점</b> ① 점도표가 추가 인상 미시사: 미충족(내년 2차례 추가 인상 시사) ② 12/10 종가 &gt; 12/9 종가: 충족(5,351.09 &gt; 5,260.88) ③ 12/10~11 외국인 순매수: 미충족(10일 −4,568억, 11일 −2조6,918억)</li>
+<li><b>12/4 쟁점</b> ① 12/7~9 외국인 현물 순매수: 미충족 ② 코스피 5,226 지지: 미충족(7일 종가 5,223.94) ③ 12/10 반도체 대형주 반등: 충족(삼성전자 +2.47%, SK하이닉스 +3.17%)</li>
+</ol>
+</details>
+</div>
+</div>
+</section>
+
+<footer class="band foot">
+<div class="wrap">
+<p><b>고지</b> 이 브리핑은 정보 제공용이며 특정 종목의 매수·매도를 권유하지 않습니다. 투자 판단과 책임은 투자자 본인에게 있습니다.</p>
+<p><b>데이터</b> 2026.12.23 국내 장 마감 및 12/23(현지) 뉴욕 마감 직후 기준 언론 보도 종합(서울경제TV, 서울파이낸스, 미디어펜, 아주경제, 폴리뉴스, 한국면세뉴스, 위키트리, 싱글리스트, SBS, 헤럴드경제, 뉴스토마토, 디지털데일리, 데일리한국, 한스경제, 핀포인트뉴스, 아시아경제, 철강금속신문, 토큰포스트, 블록미디어, 이코노미블록, 뉴스1, 파이낸셜뉴스, 이투데이, 경향신문, 네이트 뉴스 게재 기사, 해외 시황 보도 등). 코스피 종가는 구글 시트 '원시시세'와 보도가 일치합니다. 수급은 장 마감 뒤 최종 집계를 전한 보도를 대표값으로 쓰고, 잠정 집계와 다른 집계는 각주에 적었습니다. 코스피 시가·고가·저가, 거래량, 프로그램 매매는 단일 보도 기준입니다. 미국 지수 마감은 마감 직후 보도라 확정치와 다를 수 있고, 필라델피아 반도체지수 12/23 마감은 확인하지 못해 장중 보도로 대신했습니다(추정). SK하이닉스 ADR, VIX 마감, 코스피200 야간선물, EWY, 코스닥 거래량, 기관 세부, 외국인 종목별 상위는 확인하지 못해 싣지 않았습니다. 일정은 공개된 보도 기준 예정이며 바뀔 수 있습니다. 유튜브 항목은 12/24 새벽 각 채널 RSS(업로드 시각·제목·설명란)로 확인했습니다. 심리 온도계는 검증 전 가설 지표입니다.</p>
+</div>
+</footer>
+<dialog class="tdlg" id="tdlg" aria-labelledby="td-t">
+<div class="td-in">
+<div class="td-top"><div><h3 id="td-t">코스피 추세</h3><p class="tag" style="margin:2px 0 0" id="td-sub"></p></div><button type="button" class="td-x" id="tdClose" aria-label="닫기">×</button></div>
+<div class="td-bar"><div class="rng" id="rng" role="group" aria-label="기간"><button type="button" data-n="22">1개월</button><button type="button" data-n="65">3개월</button><button type="button" data-n="130" aria-pressed="true">6개월</button><button type="button" data-n="250">1년</button><button type="button" data-n="9999">2년</button></div>
+<div class="lg"><span><i style="background:var(--ink)"></i>종가</span><span><i style="background:#d97706"></i>20일 평균</span><span><i style="background:#0f766e"></i>60일 평균</span><span><i style="background:#7c3aed"></i>120일 평균</span></div></div>
+<div class="tfig"><svg id="tsvg" role="img" aria-label="코스피 일별 종가와 이동평균선 추세 차트"></svg></div>
+<p class="td-sum" id="td-sum"></p>
+<p class="tag" style="margin:6px 0 0">일별 종가 기준(장중 흐름 아님). 출처: Google Finance(KRX:KOSPI), 12/14~23은 한국거래소 마감 보도 기준.</p>
+</div>
+</dialog>
+<script>
+{
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const s=document.getElementById('ladder');
+const PTS=[['전일 종가',5173.41,'var(--sub)',24,'start'],['시가',5200.64,'var(--up)',24,'middle'],['고가',5312.77,'var(--up)',-12,'middle'],['저가',5177.49,'var(--up)',24,'middle'],['종가',5223.44,'var(--up)',-12,'end']];
+const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const m={l:W<520?50:60,r:W<520?18:30,t:26,b:30};
+  const lo=5140,hi=5335,n=PTS.length-1,sm=W<520;
+  const x=i=>m.l+i/n*(W-m.l-m.r),y=v=>m.t+(hi-v)/(hi-lo)*(H-m.t-m.b);
+  const fmt=v=>v.toLocaleString('ko-KR',{minimumFractionDigits:2});
+  let g=[5150,5250,5300].map(v=>`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end" style="font-size:12px;fill:var(--sub)">${v.toLocaleString('ko-KR')}</text>`).join('');
+  g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(5200)}" y2="${y(5200)}" stroke="var(--sub)" stroke-width="1.5" stroke-dasharray="3 4"/><text x="${m.l+6}" y="${y(5200)-7}" text-anchor="start" style="font-size:12px;font-weight:700;fill:var(--sub)">${sm?'5,200선':'5,200선 회복'}</text>`;
+  g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(5249)}" y2="${y(5249)}" stroke="var(--warn)" stroke-width="2" stroke-dasharray="6 5"/><text x="${x(0.7)}" y="${y(5249)-7}" text-anchor="middle" style="font-size:12px;font-weight:700;fill:var(--warn)">${sm?'예상 5,249':'오늘 해외 예상 약 5,249(추정)'}</text>`;
+  g+=`<path d="${PTS.map((p,i)=>(i?'L':'M')+x(i)+' '+y(p[1])).join(' ')}" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>`;
+  PTS.forEach(([l,v,c,dy,a],i)=>{
+    g+=`<circle cx="${x(i)}" cy="${y(v)}" r="7" fill="${c}"/>`;
+    g+=`<text x="${x(i)}" y="${y(v)+dy}" text-anchor="${a}" style="font-weight:700;fill:${c}">${fmt(v)}</text>`;
+    const sl=sm?['전일','시가','고가','저가','종가'][i]:l;g+=`<text x="${x(i)}" y="${H-8}" text-anchor="${i===0?'start':i===n?'end':'middle'}" style="font-size:12px;fill:var(--sub)">${sl}</text>`;});
+  s.innerHTML=g;
+};
+new ResizeObserver(draw).observe(s);
+
+const CAL=[
+ {d:'12/24(목)',t:'오늘 · 성탄 연휴 전 마지막 국내 거래일 · 12/19 주간판·12/22 쟁점 채점일',w:'해외 예상 약 5,249(추정) 위인지, 코스피 5,290.34·5,150.48, 원/달러 1,338.1원, 현대차 31만4,000원, 기관 사흘째 순매수',key:1},
+ {d:'12/24(목, 현지)',t:'미국 조기 폐장(한국 시간 25일 새벽 3시) · 12/23 쟁점 ②의 필라델피아 반도체지수 종가가 정해지는 날',w:'필라델피아 반도체지수 9,550.37 위에서 마치는지',key:1},
+ {d:'12/25(금)',t:'성탄절 한국·미국 휴장',w:'이번 주 국내 개장일은 나흘입니다'},
+ {d:'12/28(월)',t:'12/23 쟁점 채점일(국내 마감)',w:'SK하이닉스 118만2,000원, 코스피 5,173.41 위인지'},
+ {d:'12/30(수)',t:'올해 마지막 국내 거래일 · 12/24 쟁점 채점일(31일 휴장)',w:'코스피 5,223.44, SK하이닉스 117만7,000원 위인지, 기관이 네 거래일 중 사흘 이상 샀는지'},
+ {d:'1/1~1/2',t:'트럼프 대통령의 반도체 수출통제법 거부권 행사 시한(보도마다 다름)',w:'서명·거부·포켓 거부권 중 무엇인지, 거부하면 의회가 3분의 2로 다시 통과시킬지'}];
+const QZ=['대통령이 법안에 서명도 거부도 안 하면 어떻게 될까? \'포켓 거부권\'','<h3>거부권과 포켓 거부권(포켓 비토)</h3><p>미국 대통령은 의회를 통과한 법안을 받은 뒤 일요일을 빼고 10일 안에 서명하거나 거부(비토)할 수 있습니다. 거부하면 상·하원이 각각 3분의 2 찬성으로 다시 통과시켜 법으로 만들 수 있습니다. 이번 반도체 수출통제법은 만장일치로 통과돼, 거부해도 뒤집힐 수 있다는 분석이 나옵니다.</p><p>\'포켓 거부권\'은 그 10일 사이에 의회가 회기를 끝내 버려 법안을 되돌려 보낼 수 없을 때, 대통령이 서명하지 않고 주머니에 넣어 두기만 해도 법안이 폐기되는 방식입니다. 이 경우 의회가 다시 통과시킬 기회가 없습니다. 이번에는 회기 종료일(1월 3일)과 시한이 겹치는지를 두고 해석이 엇갈립니다. 반도체주는 \'서명·거부·포켓 거부\' 셋 중 어느 쪽으로 정리되는지를 보며 움직일 수 있습니다.</p>'];
+const calList=document.getElementById('calList'),fq=document.getElementById('fq'),fa=document.getElementById('fa'),fl=document.getElementById('flip');
+calList.innerHTML=CAL.map(c=>`<div class="ev${c.key?' key':''}"><span class="d">${esc(c.d)}</span><p class="t">${esc(c.t)}</p><p class="w">볼 것: ${esc(c.w)}</p></div>`).join('');
+fq.textContent=QZ[0];fa.innerHTML=QZ[1];
+const flip=()=>{fl.classList.toggle('on');fl.setAttribute('aria-pressed',fl.classList.contains('on'));};
+fl.addEventListener('click',flip);fl.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip();}});
+
+const setHz=h=>{document.body.dataset.hz=h;document.querySelectorAll('.hz button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.h===h));try{localStorage.setItem('kd-hz',h)}catch(e){}};
+document.querySelectorAll('.hz').forEach(g=>g.addEventListener('click',e=>{const x=e.target.closest('button');if(x)setHz(x.dataset.h);}));
+let hz0='long';try{const k=localStorage.getItem('kd-hz');if(k==='short')hz0=k}catch(e){}
+setHz(hz0);draw();
+
+const jb=[...document.querySelectorAll('#jump button')],prog=document.getElementById('prog');
+jb.forEach(x=>x.addEventListener('click',()=>{const t=document.getElementById(x.dataset.t);scrollTo({top:t.offsetTop-70,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}));
+const spy=()=>{const yy=scrollY+100;let k=0;jb.forEach((x,i)=>{const t=document.getElementById(x.dataset.t);if(t&&t.offsetTop<=yy)k=i;});jb.forEach((x,i)=>x.classList.toggle('on',i===k));
+  const max=document.documentElement.scrollHeight-innerHeight;prog.style.width=(max>0?scrollY/max*100:0)+'%';};
+addEventListener('scroll',spy,{passive:true});spy();
+}
+</script>
+<script>
+{
+const D=[["241202",2454.48],["241203",2500.1],["241204",2464.0],["241205",2441.85],["241206",2428.16],["241209",2360.58],["241210",2417.84],["241211",2442.51],["241212",2482.12],["241213",2494.46],["241216",2488.97],["241217",2456.81],["241218",2484.43],["241219",2435.93],["241220",2404.15],["241223",2442.01],["241224",2440.52],["241226",2429.67],["241227",2404.77],["241230",2399.49],["250102",2398.94],["250103",2441.92],["250106",2488.64],["250107",2492.1],["250108",2521.05],["250109",2521.9],["250110",2515.78],["250113",2489.56],["250114",2497.4],["250115",2496.81],["250116",2527.49],["250117",2523.55],["250120",2520.05],["250121",2518.03],["250122",2547.06],["250123",2515.49],["250124",2536.8],["250131",2517.37],["250203",2453.95],["250204",2481.69],["250205",2509.27],["250206",2536.75],["250207",2521.92],["250210",2521.27],["250211",2539.05],["250212",2548.39],["250213",2583.17],["250214",2591.05],["250217",2610.42],["250218",2626.81],["250219",2671.52],["250220",2654.06],["250221",2654.58],["250224",2645.27],["250225",2630.29],["250226",2641.09],["250227",2621.75],["250228",2532.78],["250304",2528.92],["250305",2558.13],["250306",2576.16],["250307",2563.48],["250310",2570.39],["250311",2537.6],["250312",2574.82],["250313",2573.64],["250314",2566.36],["250317",2610.69],["250318",2612.34],["250319",2628.62],["250320",2637.1],["250321",2643.13],["250324",2632.07],["250325",2615.81],["250326",2643.94],["250327",2607.15],["250328",2557.98],["250331",2481.12],["250401",2521.39],["250402",2505.86],["250403",2486.7],["250404",2465.42],["250407",2328.2],["250408",2334.23],["250409",2293.7],["250410",2445.06],["250411",2432.72],["250414",2455.89],["250415",2477.41],["250416",2447.43],["250417",2470.41],["250418",2483.42],["250421",2488.42],["250422",2486.64],["250423",2525.56],["250424",2522.33],["250425",2546.3],["250428",2548.86],["250429",2565.42],["250430",2556.61],["250502",2559.79],["250507",2573.8],["250508",2579.48],["250509",2577.27],["250512",2607.33],["250513",2608.42],["250514",2640.57],["250515",2621.36],["250516",2626.87],["250519",2603.42],["250520",2601.8],["250521",2625.58],["250522",2593.67],["250523",2592.09],["250526",2644.4],["250527",2637.22],["250528",2670.15],["250529",2720.64],["250530",2697.67],["250602",2698.97],["250604",2770.84],["250605",2812.05],["250609",2855.77],["250610",2871.85],["250611",2907.04],["250612",2920.03],["250613",2894.62],["250616",2946.66],["250617",2950.3],["250618",2972.19],["250619",2977.74],["250620",3021.84],["250623",3014.47],["250624",3103.64],["250625",3108.25],["250626",3079.56],["250627",3055.94],["250630",3071.7],["250701",3089.65],["250702",3075.06],["250703",3116.27],["250704",3054.28],["250707",3059.47],["250708",3114.95],["250709",3133.74],["250710",3183.23],["250711",3175.77],["250714",3202.03],["250715",3215.28],["250716",3186.38],["250717",3192.29],["250718",3188.07],["250721",3210.81],["250722",3169.94],["250723",3183.77],["250724",3190.45],["250725",3196.05],["250728",3209.52],["250729",3230.57],["250730",3254.47],["250731",3245.44],["250801",3119.41],["250804",3147.75],["250805",3198.0],["250806",3198.14],["250807",3227.68],["250808",3210.01],["250811",3206.77],["250812",3189.91],["250813",3224.37],["250814",3225.66],["250818",3177.28],["250819",3151.56],["250820",3130.09],["250821",3141.74],["250822",3168.73],["250825",3209.86],["250826",3179.36],["250827",3187.16],["250828",3196.32],["250829",3186.01],["250901",3142.93],["250902",3172.35],["250903",3184.42],["250904",3200.83],["250905",3205.12],["250908",3219.59],["250909",3260.05],["250910",3314.53],["250911",3344.2],["250912",3395.54],["250915",3407.31],["250916",3449.62],["250917",3413.4],["250918",3461.3],["250919",3445.24],["250922",3468.65],["250923",3486.19],["250924",3472.14],["250925",3471.11],["250926",3386.05],["250929",3431.21],["250930",3424.6],["251001",3455.83],["251002",3549.21],["251010",3610.6],["251013",3584.55],["251014",3561.81],["251015",3657.28],["251016",3748.37],["251017",3748.89],["251020",3814.69],["251021",3823.84],["251022",3883.68],["251023",3845.56],["251024",3941.59],["251027",4042.83],["251028",4010.41],["251029",4081.15],["251030",4086.89],["251031",4107.5],["251103",4221.87],["251104",4121.74],["251105",4004.42],["251106",4026.45],["251107",3953.76],["251110",4073.24],["251111",4106.39],["251112",4150.39],["251113",4170.63],["251114",4011.57],["251117",4089.25],["251118",3953.62],["251119",3929.51],["251120",4004.85],["251121",3853.26],["251124",3846.06],["251125",3857.78],["251126",3960.87],["251127",3986.91],["251128",3926.59],["251201",3920.37],["251202",3994.93],["251203",4036.3],["251204",4028.51],["251205",4100.05],["251208",4154.85],["251209",4143.55],["251210",4135.0],["251211",4110.62],["251212",4167.16],["251215",4090.59],["251216",3999.13],["251217",4056.41],["251218",3994.51],["251219",4020.55],["251222",4105.93],["251223",4117.32],["251224",4108.62],["251226",4129.68],["251229",4220.56],["251230",4214.17],["260102",4309.63],["260105",4457.52],["260106",4525.48],["260107",4551.06],["260108",4552.37],["260109",4586.32],["260112",4624.79],["260113",4692.64],["260114",4723.1],["260115",4797.55],["260116",4840.74],["260119",4904.66],["260120",4885.75],["260121",4909.93],["260122",4952.53],["260123",4990.07],["260126",4949.59],["260127",5084.85],["260128",5170.81],["260129",5221.25],["260130",5224.36],["260202",4949.67],["260203",5288.08],["260204",5371.1],["260205",5163.57],["260206",5089.14],["260209",5298.04],["260210",5301.69],["260211",5354.49],["260212",5522.27],["260213",5507.01],["260219",5677.25],["260220",5808.53],["260223",5846.09],["260224",5969.64],["260225",6083.86],["260226",6307.27],["260227",6244.13],["260303",5791.91],["260304",5093.54],["260305",5583.9],["260306",5584.87],["260309",5251.87],["260310",5532.59],["260311",5609.95],["260312",5583.25],["260313",5487.24],["260316",5549.85],["260317",5640.48],["260318",5925.03],["260319",5763.22],["260320",5781.2],["260323",5405.75],["260324",5553.92],["260325",5642.21],["260326",5460.46],["260327",5438.87],["260330",5277.3],["260331",5052.46],["260401",5478.7],["260402",5234.05],["260403",5377.3],["260406",5450.33],["260407",5494.78],["260408",5872.34],["260409",5778.01],["260410",5858.87],["260413",5808.62],["260414",5967.75],["260415",6091.39],["260416",6226.05],["260417",6191.92],["260420",6219.09],["260421",6388.47],["260422",6417.93],["260423",6475.81],["260424",6475.63],["260427",6615.03],["260428",6641.02],["260429",6690.9],["260430",6598.87],["260504",6936.99],["260506",7384.56],["260507",7490.05],["260508",7498.0],["260511",7822.24],["260512",7643.15],["260513",7844.01],["260514",7981.41],["260515",7493.18],["260518",7516.04],["260519",7271.66],["260520",7208.95],["260521",7815.59],["260522",7847.71],["260526",8047.51],["260527",8228.7],["260528",8185.29],["260529",8476.15],["260601",8788.38],["260602",8801.49],["260604",8639.41],["260605",8160.59],["260608",7484.41],["260609",8096.93],["260610",7730.82],["260611",7763.95],["260612",8123.62],["260615",8545.98],["260616",8726.6],["260617",8864.24],["260618",9063.84],["260619",9052.42],["260622",9114.55],["260623",8203.84],["260624",8471.02],["260625",8930.3],["260626",8411.21],["260629",8394.65],["260630",8476.48],["260701",8303.41],["260702",7648.09],["260703",8088.34],["260706",8051.33],["260707",7656.31],["260708",7246.79],["260709",7291.91],["260710",7475.94],["260713",6806.93],["260714",6856.83],["260715",7284.41],["260716",6820.6],["260720",6516.27],["260721",6747.95],["260722",6797.7],["260723",7096.89],["260724",6690.62],["260727",6755.75],["260728",6023.66],["260729",5663.24],["260730",5593.56],["260731",6595.45],["260803",6257.45],["260804",6358.95],["260805",6598.26],["260806",6296.38],["260807",6258.77],["260810",6299.66],["260811",6345.53],["260812",6579.04],["260813",6813.34],["260814",6977.94],["260818",6869.83],["260819",6471.17],["260820",6852.58],["260821",6912.95],["260824",6696.96],["260825",6742.74],["260826",6808.21],["260827",6912.37],["260828",6788.88],["260831",6820.02],["260901",6835.8],["260902",6562.72],["260903",6579.48],["260904",6687.21],["260907",6995.39],["260908",6954.52],["260909",7051.64],["260910",7033.92],["260911",6909.91],["260914",6684.37],["260915",6627.26],["260916",6717.97],["260917",6715.41],["260918",6894.23],["260921",7007.72],["260922",7017.91],["260923",7080.92],["260928",6889.74],["260929",6870.81],["260930",6838.04],["261001",6971.35],["261002",7003.74],["261006",6941.39],["261007",6803.9],["261008",6625.93],["261012",6384.24],["261013",6035.35],["261014",6008.81],["261015",5554.22],["261016",5668.05],["261019",5768.01],["261020",5552.74],["261021",5735.66],["261022",5533.77],["261023",5550.3],["261026",5469.47],["261027",5638.34],["261028",6012.44],["261029",5937.66],["261030",5730.74],["261102",5859.08],["261103",5648.79],["261104",5683.8],["261105",5383.8],["261106",5059.69],["261109",5018.85],["261110",5239.13],["261111",5375.36],["261112",5342.73],["261113",5290.53],["261116",5100.5],["261117",4968.48],["261118",5067.44],["261119",5137.89],["261120",4869.96],["261123",4708.54],["261124",5006.03],["261125",4697.51],["261126",4711.21],["261127",4915.68],["261130",5221.17],["261201",5284.58],["261202",5348.86],["261203",5518.27],["261204",5241.55],["261207",5223.94],["261208",5328.41],["261209",5260.88],["261210",5351.09],["261211",5064.32],["261214",5131.24],["261215",5010.04],["261216",5039.69],["261217",5153.66],["261218",5150.48],["261221",5290.34],["261222",5173.41],["261223",5223.44]].map(([d,v])=>({d:'20'+d.slice(0,2)+'.'+d.slice(2,4)+'.'+d.slice(4),v}));
+const ma=n=>D.map((_,i)=>i+1<n?null:D.slice(i+1-n,i+1).reduce((a,b)=>a+b.v,0)/n);
+const M={20:ma(20),60:ma(60),120:ma(120)};
+const dlg=document.getElementById('tdlg'),sv=document.getElementById('tsvg');
+let N=130,hov=null;
+const fmt=v=>v.toLocaleString('ko-KR',{maximumFractionDigits:0});
+const draw=()=>{
+  const W=sv.clientWidth,H=sv.clientHeight;if(!W||!H)return;
+  const n=Math.min(N,D.length),st=D.length-n,sl=D.slice(st);
+  const vals=[...sl.map(p=>p.v),...[20,60,120].flatMap(k=>M[k].slice(st).filter(x=>x!=null))];
+  let lo=Math.min(...vals),hi=Math.max(...vals);const pad=(hi-lo)*.06;lo-=pad;hi+=pad;
+  const m={l:W<520?44:56,r:W<520?10:16,t:14,b:28};
+  const x=i=>m.l+i/(n-1)*(W-m.l-m.r),y=v=>m.t+(hi-v)/(hi-lo)*(H-m.t-m.b);
+  const step=Math.pow(10,Math.floor(Math.log10((hi-lo)/4)));const tk=[1,2,2.5,5,10].map(f=>f*step).find(t=>(hi-lo)/t<=6);
+  let g='';for(let v=Math.ceil(lo/tk)*tk;v<=hi;v+=tk)g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end" style="font-size:12px;fill:var(--sub)">${fmt(v)}</text>`;
+  const nl=W<520?3:5;for(let j=0;j<nl;j++){const i=Math.round(j/(nl-1)*(n-1));g+=`<text x="${x(i)}" y="${H-8}" text-anchor="${j===0?'start':j===nl-1?'end':'middle'}" style="font-size:12px;fill:var(--sub)">${sl[i].d.slice(2)}</text>`;}
+  const path=arr=>{let p='',on=false;arr.forEach((v,i)=>{if(v==null){on=false;return}p+=(on?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1);on=true});return p};
+  [[120,'#7c3aed'],[60,'#0f766e'],[20,'#d97706']].forEach(([k,c])=>g+=`<path d="${path(M[k].slice(st))}" fill="none" stroke="${c}" stroke-width="1.6" stroke-dasharray="${k===20?'':k===60?'6 3':'2 3'}"/>`);
+  g+=`<path d="${path(sl.map(p=>p.v))}" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round"/>`;
+  const L=n-1;g+=`<circle cx="${x(L)}" cy="${y(sl[L].v)}" r="5" fill="var(--up)"/>`;
+  if(hov!=null){const p=sl[hov],tx=x(hov),bx=Math.min(Math.max(tx-70,m.l),W-m.r-140);
+    g+=`<line x1="${tx}" x2="${tx}" y1="${m.t}" y2="${H-m.b}" stroke="var(--sub)" stroke-dasharray="3 3"/><circle cx="${tx}" cy="${y(p.v)}" r="5" fill="var(--ink)"/>`+
+    `<rect x="${bx}" y="${m.t}" width="140" height="44" rx="6" fill="var(--panel)" stroke="var(--line)"/><text x="${bx+10}" y="${m.t+18}" style="font-size:12px;fill:var(--sub);stroke:var(--panel)">${p.d}</text><text x="${bx+10}" y="${m.t+36}" style="font-weight:800;stroke:var(--panel)">${p.v.toLocaleString('ko-KR',{minimumFractionDigits:2})}</text>`;}
+  sv.innerHTML=g;
+  const f=sl[0].v,lst=sl[L].v,ch=(lst/f-1)*100;
+  document.getElementById('td-sub').textContent=`${sl[0].d} ~ ${sl[L].d} · 기간 등락 ${ch>=0?'+':''}${ch.toFixed(1)}%`;
+};
+const last=D.length-1,c=D[last].v,a20=M[20][last],a60=M[60][last],a120=M[120][last];
+document.getElementById('td-sum').innerHTML=`<b>장기 하락 속 ${c>=a20?'단기 바닥 다지기':'20일 평균 아래로'}.</b> 종가(${fmt(c)})는 20일 평균(${fmt(a20)}) ${c>=a20?'위':'아래'}, 60일(${fmt(a60)})·120일 평균(${fmt(a120)}) ${c>=a60?'위':'아래'}입니다.`;
+const pick=ev=>{const r=sv.getBoundingClientRect(),W=r.width,n=Math.min(N,D.length),ml=W<520?44:56,mr=W<520?10:16;const i=Math.round((ev.clientX-r.left-ml)/(W-ml-mr)*(n-1));hov=Math.max(0,Math.min(n-1,i));draw();};
+sv.addEventListener('pointermove',pick);sv.addEventListener('pointerdown',pick);sv.addEventListener('pointerleave',()=>{hov=null;draw();});
+document.getElementById('rng').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;N=+b.dataset.n;hov=null;document.querySelectorAll('#rng button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw();});
+const open=()=>{try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}requestAnimationFrame(draw);};
+document.getElementById('openTrend').addEventListener('click',open);
+const ft=document.getElementById('figTap');ft.addEventListener('click',open);ft.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
+document.getElementById('tdClose').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
+new ResizeObserver(()=>{if(dlg.open)draw();}).observe(sv);
+}
+</script>
+<script>
+const YT={"since":"2026-12-21","at":"2026-12-24 06:10","ch":{"@3protv":[["12/24 05:24","PCE 예상 상회·유가 하락 속 뉴욕증시 3대 지수 반등...트럼프, 칩법 거부권 시사_26.12.24 | 여도은, 박명석, 김열매 [월스트리트 모닝브리핑]","https://www.youtube.com/watch?v=Xg3Gzysp6ZU",0],["12/23 21:00","연말 신규 매수는 참으세요! 밀사·그사 절대 금지, 대형주·배당주 위주로 현금 챙길 때ㅣ명민준, 박가영, 유창희 [주린이 구조대]","https://www.youtube.com/watch?v=4rJTKgtV9MU",0],["12/23 20:00","미국 반도체 규제에도 버틴 국장, 원화 초강세인데 외국인은 왜 안 살까?ㅣ명민준, 박가영, 송재경 [주린이 구조대]","https://www.youtube.com/watch?v=1YSXtOhJR68",0],["12/23 19:11","[26.12.23 오후 방송 전체보기] 14거래일 만의 외국인 순매수 기대도 잠시, 반도체 규제와 PCE 물가·연말 증시 불확실성 여전...내일 증시 회복 전략은?","https://www.youtube.com/watch?v=42EvDoGRVBY",0],["12/23 18:23","AI 투자 정점과 주가의 정점은 다르다…2027년에도 증시 상승 기회가 남아 있는 이유ㅣ홍선애, 김한진 삼프로TV 이코노미스트 [여의도 인사이트]","https://www.youtube.com/watch?v=vkV3gh7rhmE",0],["12/23 17:21","[12월 23일 마감시황] 급등주 쫓다가 오히려 다칩니다! 연말 무리한 매수보다 현금을 확보하고 1월을 준비해야 하는 이유ㅣ홍선애, 이권희, 장우진 [클로징벨 라이브]","https://www.youtube.com/watch?v=DTY0R15ipkE",0],["12/23 16:34","로봇이 늘면 왜 금리를 볼까? 물류창고 팔레트에 숨은 연결고리 | 박지훈 NH투자증권 부장 [아침N투자]","https://www.youtube.com/shorts/yOZjcNHhtjg",1],["12/23 15:49","대형주 안 가도 혼자 간다! 여기저기 다 엮이는 통신장비주, 지금도 안 늦었을까?ㅣ권다영, 김태성 아이에셋 본부장 [2시 마켓워치]","https://www.youtube.com/watch?v=_JCUPMauoyQ",0],["12/23 15:25","지루한 박스권 수렴 끝나면 위일까 아래일까?ㅣ권다영, 이지환 오로라투자자문 대표 [2시 마켓워치]","https://www.youtube.com/watch?v=qKbXrhLzeY0",0],["12/23 14:04","반도체 수출 통제, 시행 전엔 오히려 사재기가 늘어난다? | 문서진 시너지인사이트랩 대표 [더블 체크]","https://www.youtube.com/shorts/VOkb_3aesD4",1],["12/23 13:19","[26.12.23 오전 방송 전체보기] 대중 AI칩 수출통제법 통과에 뉴욕증시 상승랠리 멈춤...S&P, 엔비디아 신용등급 강등","https://www.youtube.com/watch?v=T002yUnTLos",0],["12/23 12:29","4년 사이클론 약화와 금리 변수…내년 크립토 시장 분기점은? | 서동주, 김동환, 김준우 쟁글 대표 [크립토 PLUS]","https://www.youtube.com/watch?v=WHiR3AuK1P8",0],["12/23 12:04","비트코인·지캐시로 엇갈린 AI의 양자 내성 평가…남은 암호화 쟁점은? | 서동주, 김동환, 박상혁 디지털애셋 편집장 [크립토 PLUS]","https://www.youtube.com/watch?v=UEVEU0uxl90",0],["12/23 11:37","증시를 바꿀 변수는 따로 있다...2027년 주목해야 할 산업의 변화는? | 박지훈 NH투자증권 부장, 황병진 NH투자증권 부장 [아침N투자]","https://www.youtube.com/watch?v=SgMyW_ijTJY",0],["12/23 11:24","이제는 '쓰는 곳'에 몰린다…AI가 낳은 새로운 투자 기회 | 조희진 하나증권 압구정 금융센터 PB [더블 크루]","https://www.youtube.com/watch?v=s5kmIExioXs",0]],"@syukaworld":[["12/23 19:08","??? : \" 우수한 경쟁력에도 주가는 역사적 저점에 가까운 수준\"","https://www.youtube.com/watch?v=WLwaBQmWTgI",0],["12/22 18:50","?? 누가 미국의 동맹인건가요?","https://www.youtube.com/watch?v=nb6ZPXSXMA4",0],["12/21 20:50","일제히 반등한 AI 주식들, 산타랠리가 오나?","https://www.youtube.com/watch?v=o_G3QC34UQw",0]],"@sosumonkey":[["12/22 20:46","AI 해킹 공포에 아날로그가 다시 뜬다? 망한 줄 알았던 주식의 부활일까","https://www.youtube.com/watch?v=xvRHYoNfc4M",0],["12/21 20:45","증시 최대 비관론자조차 강세론 전환, 쏟아지는 역발상 신호들이 연말 랠리 만들까","https://www.youtube.com/watch?v=Fmzo43ttsqE",0]],"@understanding.":[["12/23 23:15","눈에는 유전자를 주입해도 비교적 안전하다","https://www.youtube.com/shorts/uYavmMmc3nE",1],["12/23 21:25","10년 에너지 논쟁 뒤집은 합숙 공론화위. 2040년까지 원전 최소 7기 더 지어야 (언더스탠딩 김상훈 기자)","https://www.youtube.com/watch?v=7xk_uqenH6Q",0],["12/23 16:55","65%가 돈 있어도 일 하겠다고 답해. 월급 걱정 사라진 시대의 직업 (해담경제연구소 어예진 소장)","https://www.youtube.com/watch?v=JGz_-Uim8-E",0],["12/22 23:15","스텐팬에 계란후라이? 붙어서 그거 어떻게 해","https://www.youtube.com/shorts/ILP3erxBCfQ",1],["12/22 21:25","연말 고지서 쏟아지는 초과이익 환수제. 실거래가 4배 착시 논란 (언더스탠딩 장순원 기자)","https://www.youtube.com/watch?v=VVaEKD0PGcE",0],["12/22 16:55","혼자서 1조 버는 시대가 와도 회사가 사라지지 않는 경제학적 원리 (해담경제연구소 어예진 소장)","https://www.youtube.com/watch?v=iXBTmTh0kkM",0],["12/21 23:15","필수라는 재생에너지 지금 얼마나 하고있나? 전세계에서 하고있다는 '탄소 전환' 재생에너지 실체 확인해봤습니다","https://www.youtube.com/shorts/XGXnk__eO4Y",1],["12/21 21:25","상상이 아니었다. 현대 물리학자들이 계산해 낸 멀티버스와 평행세계의 실체 (우주먼지 / 세종대학교 지웅배 교수) [멀티버스 2부]","https://www.youtube.com/watch?v=exBCRx82_VQ",0],["12/21 16:55","드론으로 버티는 우크라이나, 돈으로 버티는 러시아. 양쪽 모두 물러설 수 없는 진짜 이유 (임명묵 작가)","https://www.youtube.com/watch?v=vZMXomJKevg",0]],"@kpunch":[],"@koreanstockrider":[["12/23 17:38","[12월 23일 수요일 한국시황] 오늘 코스피를 들어올린 수급의 정체? | 한은 \"금리 0.75 올리면 서울 집값 10% 떨어진다\" | 삼성전자 '이 날'까지 사야 배당 나옵니다","https://www.youtube.com/watch?v=d12oIFjt2Js",0],["12/23 08:21","[12월 23일 수요일 미국시황] 대중국 수출규제 충격, 반도체와 AI 인프라 동반 하락","https://www.youtube.com/watch?v=XtZ7C5JR7ak",0],["12/22 19:30","반도체 랠리 끝났다면 뭘 담아야 할까? 2027년엔 '방어적 투자'가 답입니다 | 윤지호 경제평론가 #2 [투자Insight]","https://www.youtube.com/watch?v=Za5b3Y1Xtvo",0],["12/22 17:31","[12월 22일 화요일 한국시황] 외국인 1조 매도에 밀린 코스피.. 그래도 이 정도면 괜찮다? | 한은 \"금리 올려도 기업 부담 없어\" | 현대차, 그래도 생산량 늘린다","https://www.youtube.com/watch?v=xzEM8pltlJ4",0],["12/22 08:20","[12월 22일 화요일 미국시황] 빅테크는 상승, 반도체는 하락! 미국이 원하는 AI 성장의 방향은?","https://www.youtube.com/watch?v=C2mwAF_G6mo",0],["12/21 21:05","반도체 랠리? 당분간 없습니다. 대신 '이 뉴스' 나올 때가 기회입니다 | 윤지호 경제평론가 #1 [투자Insight]","https://www.youtube.com/watch?v=SOREYIUFP8g",0],["12/21 17:37","[12월 21일 월요일 한국시황] 현대차, 기대감 폭발? | 수출 또 최고치 경신! | 삼성전자 외국인 지분율 역대 최저! | 2027년은 어게인 2025년?","https://www.youtube.com/watch?v=w7h4fh04KaI",0],["12/21 08:28","[12월 21일 월요일 한국장 전] 반도체 주간 11% 폭등! AI 성장의 최대 변수는 금리?","https://www.youtube.com/watch?v=X6QH8txdNm0",0]],"@JTBCSHOW":[["12/22 16:30","삼전 목표가, 최대 69만 원에서 최저 27만 원까지… 왜?!","https://www.youtube.com/watch?v=5_CDUiI92l8",0]],"@hk_koreamarket":[["12/23 08:17","한경 경제부 기자들이 짚어본 '2027 경제정책방향'","https://www.youtube.com/watch?v=vi3dBJMaXyI",0],["12/22 21:00","경제신문 기자도 투자는 어렵다..","https://www.youtube.com/watch?v=ZmFwy2WjHB8",0],["12/22 19:26","AI가 칩까지 설계한다? 삼전닉스 장기계약, 믿어도 될까 | 월가가 본 2028년 메모리 | 빈난새의 빈틈없이마켓","https://www.youtube.com/watch?v=w6X8zCOzPMk",0]],"@chaegookjang":[["12/23 18:30","AI 주식이 더 올라도 주도주는 바뀐다? 켄 피셔가 포착한 변화 | 거장연구소 에릭 2부","https://www.youtube.com/watch?v=yiOEp1EA4Jg",0],["12/23 17:00","\"세금은 3층 건물처럼 생각을 했거든요\" 배당 250만원 받고 세금은 10만원, 15.4% 다 떼이던 배당 세금을 4%로 줄인 계좌 구조 (조윤진 작가 2부)","https://www.youtube.com/watch?v=2PI3_Wob-wU",0],["12/22 18:30","비트코인이 폭락했는데 금값은 왜 잠잠했을까? 캐시 우드가 바닥을 예상한 결정적 근거 | 거장연구소 에릭 1부","https://www.youtube.com/watch?v=7Tql43xGchQ",0],["12/22 17:00","“지금도 그 증권사 앱에 남아 있어요” 레버리지 손절에 상장폐지까지 맞은 싱글맘, 아이 혼자 키우며 6억 모아 월급 대신 배당으로 생활비 받기까지 (조윤진 작가 1부)","https://www.youtube.com/watch?v=ctYX_tybux4",0],["12/21 18:07","리먼 -90% 청산·퇴사 겪은 채상욱, 투자자문사 대표의 하루 | 전 애널리스트 여의도 브이로그 💖","https://www.youtube.com/watch?v=lWm4XEJMSqw",0],["12/21 17:00","\"파산은 여러분 놀라지 마십시오\" 개인파산자 78.3%가 5060, 가장 많이 벌던 세대가 자녀 지원·관성 소비·집 한 채에 노후가 무너지는 이유 (김경필 대표 풀버전)","https://www.youtube.com/watch?v=LUARWoUzVnw",0]]},"note":{"@JTBCSHOW":"종합 채널이라 경제·금융 관련 영상만"}};
+{
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const md=YT.since?YT.since.slice(5).replace('-','/'):'';
+document.querySelectorAll('.yc[data-h]').forEach(c=>{
+  const v=(YT.ch||{})[c.dataset.h],b=c.querySelector('.ch'),box=c.querySelector('.yl');
+  if(!v){b.disabled=true;b.style.textDecoration='none';b.style.cursor='default';return;}
+  const id='yl-'+c.dataset.h.replace(/\W/g,'');box.id=id;b.setAttribute('aria-controls',id);
+  b.querySelector('.cv').textContent='▾ '+v.length+'개';
+  box.innerHTML=(v.length?'<ol>'+v.map(x=>`<li><time>${esc(x[0])}</time><span><a href="${esc(x[2])}" target="_blank" rel="noopener">${esc(x[1])}</a>${x[3]?'<span class="sh">쇼츠</span>':''}</span></li>`).join('')+'</ol>':'<p>이 기간 새 영상이 없습니다.</p>')
+    +`<p>${md} 0시 이후 업로드, 최신순${v.length>=15?' · 채널 RSS가 주는 최근 15개까지만 보입니다':''} ${(YT.note||{})[c.dataset.h]?' · '+esc(YT.note[c.dataset.h]):''} (${esc(YT.at.slice(5).replace('-','/'))} 수집)</p>`;
+  b.addEventListener('click',()=>{const o=box.hidden;box.hidden=!o;b.setAttribute('aria-expanded',o);b.querySelector('.cv').textContent=(o?'▴ ':'▾ ')+v.length+'개';});
+});
+}
+</script>
+</body>
+</html>
